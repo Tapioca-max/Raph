@@ -393,23 +393,9 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .club canvas{position:absolute;inset:0;width:100%;height:100%}
 .club .sleep{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:clamp(26px,7vw,36px) Bangers,Impact,sans-serif;letter-spacing:.05em;transition:opacity .6s;pointer-events:none;padding:10px}
 .club.lit .sleep{opacity:0}
-.dancer{position:absolute;left:50%;bottom:4%;height:88%;translate:-50% 0;opacity:0;transform:scale(.3);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none;overflow:visible}
-.club.party .dancer{opacity:1;transform:none}
+.dvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transform:scale(1.15);transition:opacity .35s,transform .5s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+.club.party .dvid{opacity:1;transform:none}
 .club.party .sleep{opacity:0}
-.dancer .body{transform-box:view-box;transform-origin:60px 165px;animation:lean .93s ease-in-out infinite}
-.dancer .hips{transform-box:view-box;transform-origin:60px 118px;animation:step .465s ease-in-out infinite alternate}
-.dancer .armL{transform-box:view-box;transform-origin:42px 74px;animation:pumpL .465s ease-in-out infinite alternate}
-.dancer .armR{transform-box:view-box;transform-origin:78px 74px;animation:pumpR .465s ease-in-out infinite alternate}
-.dancer .legL{transform-box:view-box;transform-origin:52px 118px;animation:kneeL .465s ease-in-out infinite alternate}
-.dancer .legR{transform-box:view-box;transform-origin:68px 118px;animation:kneeR .465s ease-in-out infinite alternate}
-.dancer .head{transform-box:view-box;transform-origin:60px 62px;animation:cool .93s ease-in-out infinite}
-@keyframes lean{0%,100%{transform:rotate(-13deg) translateY(0)}25%{transform:rotate(0) translateY(-7px)}50%{transform:rotate(13deg) translateY(0)}75%{transform:rotate(0) translateY(-7px)}}
-@keyframes step{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
-@keyframes pumpL{from{transform:rotate(-10deg)}to{transform:rotate(38deg)}}
-@keyframes pumpR{from{transform:rotate(-38deg)}to{transform:rotate(10deg)}}
-@keyframes kneeL{from{transform:rotate(8deg)}to{transform:rotate(-4deg)}}
-@keyframes kneeR{from{transform:rotate(4deg)}to{transform:rotate(-8deg)}}
-@keyframes cool{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-10deg)}}
 .disco{position:absolute;inset:-60%;pointer-events:none;opacity:0;transition:opacity .5s;background:conic-gradient(rgba(0,156,59,.28),rgba(255,223,0,.28),rgba(0,39,118,.34),rgba(0,156,59,.28));animation:spinr 4s linear infinite}
 .club.party .disco{opacity:1}
 .rjudge{min-height:1.4em;margin:12px auto 0;font:clamp(24px,6vw,32px) Bangers,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:3px 3px 0 #000}
@@ -426,22 +412,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   <div class="card"><p class="lead">La musique dort. Utilise les deux boutons… à toi de trouver comment. Sur ordi, touches F et J.</p></div>
   <div class="wake"><div class="lbl"><span>MUSIQUE</span><span id="rLvl">ENDORMIE</span></div><div class="segs" id="segs"></div></div>
   <div class="club" id="club"><canvas id="eq"></canvas><div class="disco"></div>
-    <svg class="dancer" viewBox="0 0 120 170" aria-hidden="true"><g class="body">
-      <g class="hips">
-        <g class="legL"><path d="M52 118 L48 160" stroke="#3d4a5c" stroke-width="15" stroke-linecap="round"/><ellipse cx="45" cy="163" rx="11" ry="5" fill="#111" stroke="#000" stroke-width="2"/></g>
-        <g class="legR"><path d="M68 118 L72 160" stroke="#3d4a5c" stroke-width="15" stroke-linecap="round"/><ellipse cx="75" cy="163" rx="11" ry="5" fill="#111" stroke="#000" stroke-width="2"/></g>
-      </g>
-      <g class="armL"><path d="M42 74 L30 96 L40 112" fill="none" stroke="#2f5d9e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="114" r="6.5" fill="#d9a57a" stroke="#000" stroke-width="2"/></g>
-      <g class="armR"><path d="M78 74 L90 96 L80 112" fill="none" stroke="#2f5d9e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="79" cy="114" r="6.5" fill="#d9a57a" stroke="#000" stroke-width="2"/></g>
-      <path d="M40 68 Q60 60 80 68 L82 122 L38 122Z" fill="#2f5d9e" stroke="#000" stroke-width="3"/>
-      <path d="M52 66 L60 92 L68 66Z" fill="#3fb6b0" stroke="#000" stroke-width="1.5"/><path d="M58 70 h4 l1 18 -3 4 -3 -4z" fill="#1e7f7a"/>
-      <path d="M52 66 L58 82 L48 74Z M68 66 L62 82 L72 74Z" fill="#244a80" stroke="#000" stroke-width="1.5"/>
-      <g class="head"><circle cx="60" cy="42" r="21" fill="#d9a57a" stroke="#000" stroke-width="3"/>
-        <path d="M39 40 Q38 18 60 17 Q82 18 81 40 Q78 28 70 27 Q60 22 50 28 Q42 28 39 40Z" fill="#3b2416" stroke="#000" stroke-width="2"/>
-        <path d="M42 38 h15 a3 3 0 0 1 3 3 v1 a5 5 0 0 1 -5 5 h-9 a5 5 0 0 1 -5 -5z M60 41 h18 l0 1 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5 -5z" fill="#0b0b0b"/>
-        <path d="M44 40 h4" stroke="#fff" stroke-width="1.5" opacity=".6"/>
-        <path d="M53 53 Q61 58 67 51" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></g>
-    </g></svg><div class="sleep">💤 la musique dort…</div></div>
+    <video class="dvid" id="dvid" src="img/danse.mp4" muted loop playsinline preload="auto"></video><div class="sleep">💤 la musique dort…</div></div>
   <p class="rjudge" id="rJudge" aria-live="polite">&nbsp;</p>
   <div class="rpads">
     <button class="pad p" id="padP"><b>🥁</b>GROS SON<small>touche F</small></button>
@@ -1038,7 +1009,7 @@ function rWin(){
   rJ("VOCÊ É BRABO ! 🔥");
   const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["🇧🇷","💃","🔥","🥁","✨"]));
   if(rAudio){ try{ rAudio.currentTime=61.3; }catch(e){} }   // juste avant le gros drop du morceau
-  later(()=>$("club").classList.add("party"), 1300);
+  later(()=>{ $("club").classList.add("party"); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
   later(()=>{ show(3); }, 1300+6500);
 }
 function rEq(){
@@ -1084,7 +1055,7 @@ function show(n){
   if((n<=3||n===6) && !gameDone(n)) intro(n);
   if(n!==6 && typeof rStop==="function") rStop();
   $("s-piano").hidden = n!==0; $("s-gifts").hidden = n!==1; $("s-quiz").hidden = n!==2; $("s-chord").hidden = n!==3; $("s-rhythm").hidden = n!==6;
-  if(n===6){ if(S.rhythm){ rJ("VOCÊ É BRABO ! 🔥"); $("club").classList.add("party"); } }
+  if(n===6){ if(S.rhythm){ rJ("VOCÊ É BRABO ! 🔥"); $("club").classList.add("party"); $("dvid").play().catch(()=>{}); } }
   if(n===4){ S.stage=Math.max(S.stage,5); save(); startRewind(); return; }
   if(n===5){ document.body.classList.add("calm"); showFinal(); return; }
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT 🎶"); } }
