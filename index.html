@@ -705,6 +705,26 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .pix .pl strong{display:block;margin-top:22px;color:var(--yel);font-size:clamp(18px,4vw,36px);line-height:1.4;text-shadow:3px 3px 0 var(--pink),6px 6px 0 #000;padding:0 16px}
 .pix .pl em{display:block;margin-top:22px;font-style:normal;color:var(--cyan);font-size:clamp(11px,2.4vw,16px);animation:blink .6s steps(1) infinite}
 .pix .pl.on{opacity:1}
+
+/* --- mobile : piano propre + écran sans scroll --- */
+.keys{gap:0!important}
+.keys .key:not(.black)+.key:not(.black){margin-left:-3px}
+@media (max-width:600px){
+ #s-piano{min-height:100dvh!important;height:100dvh;justify-content:space-evenly;padding:52px 8px 12px!important;overflow:hidden}
+ #s-piano h1{margin:0!important}
+ #s-piano .card{margin:6px auto 0!important;padding:8px 12px!important}
+ #s-piano .lead{font-size:17px!important;line-height:1.15!important}
+ #s-piano .dots{margin:8px 0!important;gap:8px}
+ #s-piano .dot{width:28px!important;height:28px!important}
+ #s-piano .piano{padding:8px 6px 6px!important}
+ #s-piano .piano .brand{display:none}
+ #s-piano .keys{height:clamp(150px,30dvh,220px)!important}
+ #s-piano .key{font-size:13px!important}
+ #s-piano .say{margin:8px auto 0!important;min-height:0!important;padding:6px 12px!important;font-size:18px!important}
+ #s-piano > .row{margin-top:8px!important}
+ #s-piano .btn{padding:10px 18px!important}
+ #s-piano .clue{margin-top:8px!important;padding:8px 12px!important;font-size:16px!important}
+}
 </style>
 <script>
 {
