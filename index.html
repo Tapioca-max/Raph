@@ -526,6 +526,26 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 <canvas id="confetti" hidden></canvas>
 <button class="foot" id="resetAll">recommencer le jeu (lâche)</button>
 
+<style id="desktop">
+/* grand écran : tout respire et grandit */
+@media (min-width:1100px) and (min-height:680px){
+ .stage{justify-content:center;padding-top:48px!important;padding-bottom:48px}
+ .stage h1{font-size:clamp(60px,5.2vw,96px)!important}
+ .card,.say{max-width:44em}.lead{font-size:20px}.say{font-size:24px}
+ .piano{width:min(92vw,1000px)!important}.keys{height:clamp(240px,30vh,340px)!important}.key{font-size:18px}
+ .grid{width:min(92vw,1160px)!important;grid-template-columns:repeat(4,1fr)!important;gap:48px!important;margin-top:40px}
+ .gift svg{max-width:230px!important}
+ .slot{width:70px;height:70px;font-size:34px}
+ .pcards{width:min(94vw,1280px)!important;grid-template-columns:repeat(4,1fr)!important;gap:48px!important}
+ .plaque{font-size:24px}.ptag{font-size:16px}
+ .wake,.rpads{width:min(92vw,760px)!important}.club{width:min(92vw,760px)!important;height:clamp(280px,40vh,420px)!important}
+ .pad{min-height:150px!important;font-size:36px}.pad b{font-size:58px}
+ .choir{width:min(94vw,1180px)!important;padding:28px 22px 0!important;gap:26px!important}
+ .singer svg{max-width:120px!important}.singer .nm{font-size:24px}
+ .dots{margin:28px 0 24px}.dot{width:44px;height:44px}
+ .ibox{width:min(100%,640px)}.ibox p{font-size:21px}
+}
+</style>
 
 <style id="theme-arcade">
 /* VOICE: borne d'arcade 8-bit, néons, écran CRT
