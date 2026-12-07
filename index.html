@@ -197,6 +197,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .ptag{font-size:14px;line-height:1.35;color:#d9cfee;font-style:italic;max-width:15em;min-height:2.7em}
 .badge{position:absolute;z-index:3;top:10px;right:-10px;background:linear-gradient(#c8102e,#7d0a1c);color:#ffe9a8;border:2px solid #4a0612;border-radius:3px;padding:2px 10px;font:700 13px Cinzel,Georgia,serif;letter-spacing:.06em;transform:rotate(12deg);box-shadow:0 3px 6px #0009}
 .pcard.nope{animation:wig .6s;filter:grayscale(1) brightness(.7)}
+.pcard.grey{filter:grayscale(1) brightness(.7);transition:filter .8s}
 .pcard.shy{animation:shy 1.4s ease-in-out}
 @keyframes shy{20%{transform:rotate(-6deg) scale(.92)}40%{transform:rotate(5deg) scale(.95)}60%{transform:rotate(-3deg) scale(.93)}100%{transform:rotate(var(--r))}}
 .blush{position:absolute;z-index:2;left:0;right:0;top:46%;display:flex;justify-content:center;gap:30%;pointer-events:none;opacity:0;transition:opacity .3s}
@@ -789,7 +790,7 @@ $("pcards").addEventListener("click", e=>{
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
     setTimeout(()=>go(6), 4800);
   } else if(id==="sacha"){
-    c.classList.add("shy","blushed"); aura(500); big("😳");
+    c.classList.add("shy","blushed"); setTimeout(()=>c.classList.add("grey"),1500); aura(500); big("😳");
     for(let i=0;i<6;i++) pop(cx,cy,pick(["💕","😳","🥹","👉👈","💖"]));
     qsay(SHY[Math.min(shyN++,SHY.length-1)],"shy");
   } else {
