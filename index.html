@@ -306,9 +306,12 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .final::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 min(35vw,300px) #000;animation:flick .18s steps(2) infinite}
 @keyframes flick{50%{opacity:.85}}
 .final .grain{opacity:.12;z-index:2}
+.final .bgph{position:absolute;inset:-4%;z-index:1;background:url(img/photos/10.jpg) center 30%/cover;filter:grayscale(.55) sepia(.35) brightness(.38) contrast(1.05);opacity:0;transition:opacity 3.5s .4s}
+.final.go .bgph{opacity:1;animation:kb 24s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
 .scratch{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18);z-index:2;animation:scr 3.5s steps(6) infinite}
 @keyframes scr{0%{left:22%}20%{left:64%;opacity:0}40%{left:31%;opacity:1}60%{left:78%}80%{left:12%;opacity:0}100%{left:50%}}
-.reel{position:relative;z-index:4;text-align:center;color:#efe6d2;width:min(100%,760px)}
+.reel{position:relative;z-index:4;text-align:center;color:#efe6d2;width:min(100%,760px);text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.8)}
 .reel .t{position:absolute;left:0;right:0;top:50%;translate:0 -50%;opacity:0}
 .reel .t1 b{display:block;font:500 clamp(30px,6vw,58px)/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}
 .reel .t1 i{display:block;margin-top:24px;font:italic 500 clamp(22px,4.2vw,34px)/1.35 "Cormorant Garamond",Georgia,serif;color:#d8cdb4}
@@ -349,9 +352,9 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 </div>
 <div class="rain" id="rain" hidden aria-hidden="true"></div>
 <div class="final" id="final" hidden>
-  <div class="grain"></div><span class="scratch"></span><span class="scratch" style="animation-delay:-1.7s"></span>
+  <div class="bgph"></div><div class="grain"></div><span class="scratch"></span><span class="scratch" style="animation-delay:-1.7s"></span>
   <div class="reel">
-    <div class="t t1"><b>Joyeux anniversaire,<br>Poom Cha Cha</b><i>T'es peut-être pas Faker,<br>mais t'es clairement le GOAT des&nbsp;Psy.</i></div>
+    <div class="t t1"><b>Joyeux anniversaire,<br>Poom Cha Cha</b><i>T'es peut-être pas Faker,<br>mais t'es clairement le GOAT des&nbsp;psys.</i></div>
     <svg class="fin" viewBox="0 0 400 200" role="img" aria-label="Fin"><defs><clipPath id="cfin"><rect class="rv" x="0" y="0" width="400" height="200"/></clipPath></defs>
       <g clip-path="url(#cfin)"><text x="200" y="140" text-anchor="middle" font-size="150">Fin</text></g></svg>
   </div>
