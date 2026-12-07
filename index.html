@@ -319,8 +319,9 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .final::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 min(35vw,300px) #000;animation:flick .18s steps(2) infinite}
 @keyframes flick{50%{opacity:.85}}
 .final .grain{opacity:.12;z-index:2}
-.final .bgph{position:absolute;inset:-4%;z-index:1;background:url(img/photos/10.jpg) center 30%/cover;filter:grayscale(.55) sepia(.35) brightness(.38) contrast(1.05);opacity:0;transition:opacity 3.5s .4s}
+.final .bgph{position:absolute;inset:0;z-index:1;background:url(img/photos/10.jpg) center 45%/contain no-repeat;filter:grayscale(.55) sepia(.35) brightness(.38) contrast(1.05);opacity:0;transition:opacity 3.5s .4s}
 .final.go .bgph{opacity:1;animation:kb 24s linear forwards}
+.final .bgph.blur{inset:-8%;background-size:cover;background-position:center;filter:blur(26px) grayscale(.5) sepia(.3) brightness(.22)!important}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
 .scratch{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18);z-index:2;animation:scr 3.5s steps(6) infinite}
 @keyframes scr{0%{left:22%}20%{left:64%;opacity:0}40%{left:31%;opacity:1}60%{left:78%}80%{left:12%;opacity:0}100%{left:50%}}
@@ -365,7 +366,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 </div>
 <div class="rain" id="rain" hidden aria-hidden="true"></div>
 <div class="final" id="final" hidden>
-  <div class="bgph"></div><div class="grain"></div><span class="scratch"></span><span class="scratch" style="animation-delay:-1.7s"></span>
+  <div class="bgph blur"></div><div class="bgph"></div><div class="grain"></div><span class="scratch"></span><span class="scratch" style="animation-delay:-1.7s"></span>
   <div class="reel">
     <div class="t t1"><b>Joyeux anniversaire,<br>Poom Cha Cha</b><i>T'es peut-être pas Faker,<br>mais t'es clairement le GOAT des&nbsp;psys.</i></div>
     <svg class="fin" viewBox="0 0 400 200" role="img" aria-label="Fin"><defs><clipPath id="cfin"><rect class="rv" x="0" y="0" width="400" height="200"/></clipPath></defs>
