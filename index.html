@@ -486,7 +486,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 @keyframes hin{from{transform:scale(.3) rotate(-12deg);opacity:0}}
 </style>
 <div class="boot" id="boot" hidden role="button" tabindex="0" aria-label="Appuie pour démarrer">
-  <div><div class="bt1">LE GAYME DE RAPH</div><div class="bt2">APPUIE POUR DÉMARRER</div><div class="bt3">♪ son activé au démarrage</div></div>
+  <div class="bt2">APPUIE POUR DÉMARRER</div>
 </div>
 <div class="home" id="home" hidden>
   <div class="burst"></div><span class="hf" style="left:32%;animation-duration:10.6s;animation-delay:-1.6s;font-size:52px">🎁</span><span class="hf" style="left:82%;animation-duration:10.5s;animation-delay:-7.3s;font-size:52px">🎹</span><span class="hf" style="left:35%;animation-duration:10.3s;animation-delay:-2.3s;font-size:52px">🎮</span><span class="hf" style="left:71%;animation-duration:12.0s;animation-delay:-5.7s;font-size:36px">🎶</span><span class="hf" style="left:31%;animation-duration:10.8s;animation-delay:-10.4s;font-size:52px">⏳</span><span class="hf" style="left:3%;animation-duration:11.0s;animation-delay:-0.8s;font-size:28px">🗿</span><span class="hf" style="left:40%;animation-duration:11.7s;animation-delay:-9.9s;font-size:44px">🎉</span><span class="hf" style="left:62%;animation-duration:10.6s;animation-delay:-11.0s;font-size:52px">✨</span><span class="hf" style="left:56%;animation-duration:9.4s;animation-delay:-9.6s;font-size:52px">🎂</span><span class="hf" style="left:19%;animation-duration:12.3s;animation-delay:-1.2s;font-size:36px">🔥</span><span class="hf" style="left:65%;animation-duration:8.3s;animation-delay:-11.6s;font-size:52px">🎈</span><span class="hf" style="left:82%;animation-duration:12.1s;animation-delay:-5.1s;font-size:52px">💀</span><span class="hf" style="left:75%;animation-duration:9.1s;animation-delay:-7.0s;font-size:36px">🎁</span><span class="hf" style="left:45%;animation-duration:11.1s;animation-delay:-11.1s;font-size:44px">🎹</span><span class="hf" style="left:79%;animation-duration:11.0s;animation-delay:-2.0s;font-size:44px">🎮</span><span class="hf" style="left:71%;animation-duration:12.4s;animation-delay:-6.8s;font-size:36px">🎶</span><span class="hf" style="left:83%;animation-duration:12.0s;animation-delay:-6.9s;font-size:44px">⏳</span><span class="hf" style="left:17%;animation-duration:7.4s;animation-delay:-10.2s;font-size:52px">🗿</span><span class="hf" style="left:13%;animation-duration:9.1s;animation-delay:-0.8s;font-size:36px">🎉</span><span class="hf" style="left:4%;animation-duration:8.8s;animation-delay:-9.2s;font-size:28px">✨</span><span class="hf" style="left:7%;animation-duration:10.6s;animation-delay:-9.1s;font-size:52px">🎂</span><span class="hf" style="left:77%;animation-duration:9.0s;animation-delay:-10.6s;font-size:44px">🔥</span><span class="hf" style="left:66%;animation-duration:8.4s;animation-delay:-0.4s;font-size:28px">🎈</span><span class="hf" style="left:11%;animation-duration:7.6s;animation-delay:-6.4s;font-size:36px">💀</span>
@@ -672,7 +672,7 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .gift .cap{display:none}
 .boot{position:fixed;inset:0;z-index:99;display:grid;place-items:center;text-align:center;background:#05050f;cursor:pointer;font-family:"Press Start 2P",monospace;padding:20px}
 .boot .bt1{color:var(--yel);font-size:clamp(20px,6vw,40px);line-height:1.4;text-shadow:3px 3px 0 var(--pink)}
-.boot .bt2{margin-top:34px;color:#fff;font-size:clamp(12px,3vw,18px);animation:bblink 1s steps(1) infinite}
+.boot .bt2{color:#fff;line-height:1.6;font-size:clamp(12px,3vw,18px);animation:bblink 1s steps(1) infinite}
 @keyframes bblink{50%{opacity:0}}
 .boot .bt3{margin-top:22px;color:var(--cyan);font:400 20px VT323,monospace}
 .boot.go{animation:bootout .35s steps(3) forwards}
@@ -1372,7 +1372,7 @@ $("home").addEventListener("pointerdown",e=>{ if(e.target.closest("#hPlay,#hMus"
 function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; $("boot").hidden=false; $("boot").classList.remove("go"); }
 function bootGo(){ const B=$("boot"); if(B.hidden || B.classList.contains("go")) return;
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus(); chipStart(); try{ ding(true); }catch(e){}
-  B.classList.add("go"); setTimeout(()=>{ B.hidden=true; }, 380); }
+  B.hidden=true; }   // coupe franche vers l'accueil
 $("boot").addEventListener("pointerdown",bootGo);
 $("boot").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); bootGo(); } });
 $("hPlay").onclick=()=>{
