@@ -710,7 +710,7 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .keys{gap:0!important}
 .keys .key:not(.black)+.key:not(.black){margin-left:-3px}
 @media (max-width:600px){
- #s-piano{min-height:100dvh!important;height:100dvh;justify-content:space-evenly;padding:52px 8px 12px!important;overflow:hidden}
+ #s-piano{justify-content:space-evenly}
  #s-piano h1{margin:0!important}
  #s-piano .card{margin:6px auto 0!important;padding:8px 12px!important}
  #s-piano .lead{font-size:17px!important;line-height:1.15!important}
@@ -728,7 +728,8 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 
 /* --- mobile : tous les écrans tiennent sans scroll --- */
 @media (max-width:600px){
- .stage{min-height:100dvh!important;height:100dvh;padding:50px 8px 12px!important;justify-content:space-evenly;overflow:hidden}
+ html,body{height:100%!important;overflow:hidden!important;overscroll-behavior:none}
+ .stage{position:fixed!important;inset:0;min-height:0!important;height:auto!important;padding:50px 8px 12px!important;justify-content:space-evenly;overflow:hidden}
  .stage h1{margin:0!important;flex:none}
  .stage .say{margin:6px auto 0!important;min-height:0!important;padding:6px 12px!important;font-size:18px!important}
  .stage > .row{margin-top:6px!important}
@@ -745,9 +746,9 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
  #s-quiz .pcards{margin:4px 0 0!important;gap:8px 14px!important;row-gap:8px!important;justify-items:center}
  #s-quiz .pcard{gap:4px!important;align-self:auto!important}
  #s-quiz .frame{width:auto!important;padding:9px!important}
- #s-quiz .avatar{width:auto!important;height:min(17dvh,170px)!important;border-width:4px!important}
+ #s-quiz .avatar{width:auto!important;height:min(15dvh,170px)!important;border-width:4px!important}
  #s-quiz .plaque{font-size:13px!important;padding:1px 8px!important}
- #s-quiz .ptag{font-size:15px!important;min-height:0!important;padding:3px 6px!important;line-height:1!important}
+ #s-quiz .ptag{font-size:14px!important;min-height:0!important;padding:2px 6px!important;line-height:1!important}
  /* chorale */
  #s-chord .dots{margin:6px 0!important}
  #s-chord .dot{width:28px!important;height:28px!important}
