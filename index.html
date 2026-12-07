@@ -172,6 +172,13 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,40vw),1fr));gap:clamp(16px,3.5vw,40px);width:min(100%,1040px);margin-top:30px}
 .pcard{position:relative;background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;transform:rotate(var(--r));transition:transform .2s,filter .3s}
 .pcard:hover{transform:rotate(0) translateY(-6px)}
+.pcards.pre .pcard{opacity:0}
+.pcards.reveal .pcard{animation:hang 1.2s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--k)*.28s)}
+@keyframes hang{0%{transform:translateY(-130%) rotate(-16deg);opacity:0}50%{transform:translateY(4%) rotate(7deg);opacity:1}70%{transform:rotate(-4deg)}85%{transform:rotate(2deg)}100%{transform:rotate(var(--r))}}
+.avatar::before{content:"";position:absolute;inset:0;z-index:3;transform-origin:top;transform:scaleY(0);pointer-events:none;
+ background:linear-gradient(rgba(0,0,0,.25),transparent 30%),repeating-linear-gradient(90deg,#6e0f24 0 9px,#9b1736 9px 16px,#560a1b 16px 24px);box-shadow:inset 0 -6px 0 #d4a73c}
+.pcards.reveal .avatar::before{animation:drape 1.1s cubic-bezier(.6,0,.3,1) both;animation-delay:calc(var(--k)*.28s + 1.3s)}
+@keyframes drape{0%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 .pcard:focus-visible{outline:4px dashed var(--yel);outline-offset:6px}
 .frame{position:relative;width:100%;padding:clamp(13px,3vw,19px);border-radius:5px;
  background:linear-gradient(135deg,#6e4a0c,#f7d774 16%,#a8741a 32%,#fff0a8 48%,#9c6a14 64%,#f3cf63 82%,#5e3f08);
@@ -767,7 +774,7 @@ const qorder = PLAYERS.map((_,i)=>i).sort(()=>Math.random()-.5);
 function renderQuiz(){
   $("pcards").innerHTML = qorder.map((i,k)=>{ const p=PLAYERS[i];
     const av = (p.img ? `<img src="${p.img}" alt="${p.name}" data-l="${p.name[0]}">` : p.name[0]) + (p.id==="sacha" ? '<span class="blush2"><i style="left:57%;top:62%"></i></span>' : "");
-    return `<button class="pcard" data-id="${p.id}" style="--r:${[-1.5,1,-.8,1.6][k%4]}deg">
+    return `<button class="pcard" data-id="${p.id}" style="--r:${[-1.5,1,-.8,1.6][k%4]}deg;--k:${k}">
       <span class="frame">${p.badge?`<span class="badge">${p.badge}</span>`:""}
         <span class="avatar" style="--c:${p.c}">${av}</span><span class="blush"><i></i><i></i></span></span>
       <span class="plaque">${p.name}</span><span class="ptag">${p.tag}</span></button>`; }).join("");
@@ -1055,6 +1062,12 @@ $("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RH
 ["P","C"].forEach(l=>$(l==="P"?"padP":"padC").addEventListener("pointerdown",e=>{ e.preventDefault(); rTap(l); }));
 addEventListener("keydown",e=>{ if($("s-rhythm").hidden || e.repeat) return; const k=e.key.toLowerCase(); if(k==="f"||k==="arrowleft") rTap("P"); else if(k==="j"||k==="arrowright") rTap("C"); });
 
+function quizReveal(){
+  const g=$("pcards"); g.classList.remove("pre","reveal"); void g.offsetWidth; g.classList.add("reveal");
+  [0,1,2,3].forEach(k=>{ setTimeout(()=>{ try{ tone(55+k*2,0,.5); }catch(e){} }, k*280+450);          // chaque tableau qui s'accroche
+                         setTimeout(()=>{ try{ choir([67,71,74,79][k],0,.9,.08,"a",3); }catch(e){} }, k*280+1500); }); // le voile qui se lève
+}
+
 /* ---------- écrans d'explication ---------- */
 const INTRO = ["s-piano","s-gifts","s-quiz","s-rhythm","s-chord"].map((id,i)=>{
   const sec=$(id), c=sec.querySelector(":scope > .card"), lead=c && c.querySelector(".lead");
@@ -1065,7 +1078,7 @@ function intro(n){
   $("iNum").textContent=`JEU ${k+1}/5`; $("iIco").textContent=o.ico; $("iTitle").textContent=o.t; $("iText").innerHTML=o.html;
   $("intro").hidden=false; setTimeout(()=>$("iOk").focus(),50);
 }
-$("iOk").onclick = ()=>{ $("intro").hidden=true; };
+$("iOk").onclick = ()=>{ $("intro").hidden=true; if(!$("s-quiz").hidden && !S.quiz) quizReveal(); };
 const gameDone = n => n===0 ? (done||S.stage>=1) : n===1 ? S.found>=N : n===2 ? !!S.quiz : n===3 ? !!S.chord : n===6 ? !!S.rhythm : true;
 
 /* ---------- navigation ---------- */
@@ -1079,7 +1092,7 @@ function show(n){
   if(n===5){ document.body.classList.add("calm"); showFinal(); return; }
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT 🎶"); } }
   if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(); else $("againBox").hidden=true; }
-  if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz();
+  if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz(); if(!S.quiz){ if(!$("intro").hidden) $("pcards").classList.add("pre"); else quizReveal(); }
     if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f) f.classList.add("goat"); qsay("FAKER. LE GOAT. INCONTESTABLE 🐐👑"); } }
   scrollTo(0,0);
 }
