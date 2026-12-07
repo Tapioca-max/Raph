@@ -394,6 +394,22 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 
 <style>
 #s-rhythm{background:radial-gradient(ellipse at 50% 20%,rgba(0,156,59,.35),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(255,223,0,.18),transparent 50%)}
+#s-rhythm{overflow:hidden}
+#s-rhythm::before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;
+ background:conic-gradient(from 150deg at 22% 8%,transparent 0 18deg,rgba(0,255,120,.38) 20deg,transparent 24deg 50deg,rgba(255,223,0,.38) 52deg,transparent 56deg),
+ conic-gradient(from 150deg at 78% 8%,transparent 0 18deg,rgba(70,130,255,.42) 20deg,transparent 24deg 50deg,rgba(255,60,200,.36) 52deg,transparent 56deg)}
+#s-rhythm.party::before{opacity:1;animation:sweep 1.86s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+#s-rhythm::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0}
+#s-rhythm.party::after{animation:strobe .93s steps(1) infinite}
+@keyframes strobe{0%{opacity:.22;background:#009c3b}25%{opacity:0}50%{opacity:.2;background:#ffdf00}75%{opacity:.16;background:#002776}}
+.bflag{position:absolute;z-index:-1;pointer-events:none;font-size:var(--s);animation:bfly var(--d) linear forwards}
+.bflag span{display:inline-block;animation:wave .5s ease-in-out infinite alternate}
+@keyframes bfly{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 140px)) translateX(var(--dx))}}
+@keyframes wave{from{transform:rotate(-14deg) scaleX(1)}to{transform:rotate(14deg) scaleX(.85)}}
+.disco-ball{position:absolute;left:50%;top:-90px;z-index:-1;width:80px;height:80px;translate:-50% 0;border-radius:50%;pointer-events:none;
+ background:repeating-linear-gradient(0deg,#fff 0 6px,#9aa 6px 8px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 6px,transparent 6px 8px);background-blend-mode:multiply;box-shadow:0 0 30px #fff,0 0 70px rgba(255,255,255,.6);transition:top .8s cubic-bezier(.2,1.4,.4,1)}
+#s-rhythm.party .disco-ball{top:6px;animation:spinr 3s linear infinite}
 #s-rhythm h1{color:var(--yel);text-shadow:4px 4px 0 #000,8px 8px 0 #009c3b}
 .wake{width:min(100%,440px);margin:20px auto 0}
 .wake .lbl{display:flex;justify-content:space-between;font:18px Bangers,Impact,sans-serif;letter-spacing:.05em;color:#fff;margin-bottom:6px}
@@ -421,6 +437,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 @media (hover:none){.pad small{display:none}}
 </style>
 <section id="s-rhythm" class="stage" hidden>
+  <div class="disco-ball"></div>
   <h1>RÉVEILLE LA MUSIQUE 💤</h1>
   <div class="card"><p class="lead">La musique dort. Utilise les deux boutons… à toi de trouver comment. Sur ordi, touches F et J.</p></div>
   <div class="wake"><div class="lbl"><span>MUSIQUE</span><span id="rLvl">ENDORMIE</span></div><div class="segs" id="segs"></div></div>
@@ -1059,12 +1076,19 @@ function rTap(l){
 // un gros son en trop casse aussi la série
 const _rTap=rTap;
 function rFade(){ if(rWon) return; if(rLvl>0){ rLvl--; rApply(); rJ(rLvl?"ne t'arrête pas…":"la musique se rendort 💤"); rDecay=setTimeout(rFade,900); } else { rLastP=0; rPeriod=0; } }
+
+let flagIv=null;
+function partyOn(){ const S6=$("s-rhythm"); S6.classList.add("party"); clearInterval(flagIv);
+  flagIv=setInterval(()=>{ if(S6.hidden){ partyOff(); return; } const f=document.createElement("div"); f.className="bflag";
+    f.innerHTML="<span>🇧🇷</span>"; f.style.cssText=`left:${Math.random()*92}%;bottom:-70px;--s:${28+Math.random()*34}px;--d:${3+Math.random()*2.5}s;--dx:${Math.random()*80-40}px`;
+    S6.appendChild(f); setTimeout(()=>f.remove(),6000); }, 220); }
+function partyOff(){ clearInterval(flagIv); flagIv=null; $("s-rhythm").classList.remove("party"); document.querySelectorAll(".bflag").forEach(f=>f.remove()); }
 function rWin(){
   rWon=true; clearTimeout(rDecay); S.rhythm=1; save(); aura(10000); big("🇧🇷");
   rJ("VOCÊ É BRABO ! 🔥");
   const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["🇧🇷","💃","🔥","🥁","✨"]));
   if(rAudio){ try{ rAudio.currentTime=61.3; }catch(e){} }   // juste avant le gros drop du morceau
-  later(()=>{ $("club").classList.add("party"); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
+  later(()=>{ $("club").classList.add("party"); partyOn(); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
   later(()=>{ go(3); }, 1300+6500);
 }
 function rEq(){
@@ -1080,7 +1104,7 @@ function rEq(){
   if(!rEqRaf) draw();
 }
 function rStop(){ clearTimeout(rDecay); if(rAudio && rGain && !rAudio.paused){ rGain.gain.setTargetAtTime(0,ac.currentTime,1.4); setTimeout(()=>{ if(rAudio && $("s-rhythm").hidden) rAudio.pause(); },7000); } }
-function rReset(){ rStop(); rLvl=0; rTaps=[]; rLastP=0; rPeriod=0; rWon=false; rHintLvl=0; if(rGain) rApply(); else [...$("segs").children].forEach(s=>s.classList.remove("on")); $("club").classList.remove("lit","party"); rJ(" "); $("rClue").hidden=true; $("rHintBtn").textContent="Indice"; }
+function rReset(){ rStop(); partyOff(); rLvl=0; rTaps=[]; rLastP=0; rPeriod=0; rWon=false; rHintLvl=0; if(rGain) rApply(); else [...$("segs").children].forEach(s=>s.classList.remove("on")); $("club").classList.remove("lit","party"); rJ(" "); $("rClue").hidden=true; $("rHintBtn").textContent="Indice"; }
 $("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RHINTS[Math.min(rHintLvl,RHINTS.length-1)]; rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice (-50 aura)"; };
 ["P","C"].forEach(l=>$(l==="P"?"padP":"padC").addEventListener("pointerdown",e=>{ e.preventDefault(); rTap(l); }));
 addEventListener("keydown",e=>{ if($("s-rhythm").hidden || e.repeat) return; const k=e.key.toLowerCase(); if(k==="f"||k==="arrowleft") rTap("P"); else if(k==="j"||k==="arrowright") rTap("C"); });
@@ -1140,7 +1164,7 @@ function show(n){
   if((n<=3||n===6) && !gameDone(n)) intro(n);
   if(n!==6 && typeof rStop==="function") rStop();
   $("s-piano").hidden = n!==0; $("s-gifts").hidden = n!==1; $("s-quiz").hidden = n!==2; $("s-chord").hidden = n!==3; $("s-rhythm").hidden = n!==6;
-  if(n===6){ if(S.rhythm){ rJ("VOCÊ É BRABO ! 🔥"); $("club").classList.add("party"); $("dvid").play().catch(()=>{}); } }
+  if(n===6){ if(S.rhythm){ rJ("VOCÊ É BRABO ! 🔥"); $("club").classList.add("party"); $("dvid").play().catch(()=>{}); partyOn(); } }
   if(n===4){ S.stage=Math.max(S.stage,5); save(); startRewind(); return; }
   if(n===5){ document.body.classList.add("calm"); showFinal(); return; }
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT 🎶"); } }
