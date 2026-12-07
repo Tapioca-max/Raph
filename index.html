@@ -491,6 +491,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
     <div class="hsub">5 épreuves. 1 surprise. 0 excuse.</div>
     <button class="btn main hplay" id="hPlay">JOUER ▶</button>
   </div></div>
+  <button class="hmus" id="hMus" aria-pressed="false">♪ MUSIQUE</button>
 </div>
 
 <style>
@@ -597,10 +598,14 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .wipe .wl strong{font-size:clamp(18px,5vw,34px)!important;line-height:1.4;-webkit-text-stroke:0!important;text-shadow:3px 3px 0 #000!important;color:#fff!important}
 .wipe .wl small{border-radius:0!important;transform:none!important;font-size:12px!important;padding:6px 10px!important}
 .home{background:#05050f!important}
-.home .burst{background:repeating-linear-gradient(transparent 0 38px,rgba(0,229,255,.12) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,229,255,.12) 38px 40px)!important;
- inset:auto -50% -10% -50%!important;height:60%;transform:perspective(300px) rotateX(60deg);animation:grid 1.2s linear infinite!important;transform-origin:bottom}
+.home .burst{background:repeating-linear-gradient(transparent 0 38px,rgba(255,62,127,.55) 38px 41px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,62,127,.55) 38px 41px)!important;
+ inset:auto -50% -10% -50%!important;height:55%;transform:perspective(300px) rotateX(60deg);animation:grid 1.2s linear infinite!important;transform-origin:bottom}
 @keyframes grid{to{background-position:0 40px,0 0}}
 .home .hf{display:none}
+.home::before{content:"";position:absolute;left:50%;top:60%;width:min(70vw,460px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:linear-gradient(#ffd400,#ff3e7f 70%);-webkit-mask:repeating-linear-gradient(#000 0 14px,transparent 14px 20px);mask:repeating-linear-gradient(#000 0 52%,transparent 52% 54%,#000 54% 62%,transparent 62% 66%,#000 66% 74%,transparent 74% 80%,#000 80% 86%,transparent 86% 94%);opacity:.6;filter:drop-shadow(0 0 40px rgba(255,62,127,.6))}
+.home::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#00e5ff 1px,transparent 1.5px);background-size:120px 120px,70px 70px;background-position:0 0,35px 50px;animation:twinkle 1.6s steps(2) infinite;opacity:.7}
+@keyframes twinkle{50%{opacity:.25}}
 .htitle{font-size:clamp(34px,11vw,74px)!important;line-height:1.3!important;color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:4px 4px 0 var(--pink),8px 8px 0 #000,0 0 30px rgba(255,212,0,.5)!important}
 .hpre{font-size:12px!important;padding:8px 12px!important;margin-bottom:22px!important;color:var(--cyan)!important}
 .hsub{margin:26px 0 30px!important}
@@ -640,6 +645,8 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 @media (max-width:600px){.piano{width:calc(100vw - 16px)!important;padding:12px 6px 8px!important}.keys{height:clamp(210px,48vw,250px)!important;gap:2px!important}.key{font-size:14px!important;padding-bottom:4px!important}.stage h1{font-size:clamp(17px,5.4vw,26px)!important;padding:0 52px!important}.btn{font-size:11px!important}.btn.main{font-size:12px!important}.pad{font-size:11px!important}}
 .aura,.big,.pop,.fnote{display:none!important}
 .gift .cap{display:none}
+.hmus{position:absolute;right:14px;top:14px;z-index:3;font:11px "Press Start 2P",monospace;color:var(--cyan);background:#05050f;border:3px solid var(--cyan);padding:10px 12px;min-height:44px;cursor:pointer;box-shadow:0 0 12px rgba(0,229,255,.35)}
+.hmus[aria-pressed="true"]{color:#05050f;background:var(--cyan)}
 
 .pix{position:fixed;inset:0;z-index:96;pointer-events:none;display:grid}
 .pix i{background:#05050f;opacity:0;transform:scale(.2)}
@@ -666,7 +673,7 @@ const GIFT_NAMES = ["","","","","","","",""];
 /* ====================== */
 
 const $ = id => document.getElementById(id);
-const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v9")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v9",JSON.stringify(v))}catch(e){}}};
+const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v10")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v10",JSON.stringify(v))}catch(e){}}};
 let S = Object.assign({stage:0,found:0,aura:0}, store.get());
 const save = () => store.set(S);
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -1282,11 +1289,38 @@ function go(n){
   }, 420+500+800);
 }
 
+/* thème 8-bit de l'accueil */
+const CHIP={ bpm:140,
+  mel:[[76,null,79,null,84,null,79,76],[81,null,84,null,88,null,84,81],[77,null,81,null,84,null,81,77],[79,null,83,null,86,null,83,79],
+       [84,83,81,79,76,79,81,79],[81,79,76,72,74,76,79,null],[77,81,84,89,88,84,81,77],[79,null,86,null,83,null,79,null]],
+  bass:[48,45,41,43,48,45,41,43] };
+let chip=null;
+function chipTone(m,type,t,d,out,v){ const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=440*2**((m-69)/12);
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.005); g.gain.setValueAtTime(v*.7,t+d*.6); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(out); o.start(t); o.stop(t+d+.02); }
+function chipStart(){
+  if(chip) return; ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
+  const out=ac.createGain(); out.gain.value=.5; out.connect(master);
+  const e=60/CHIP.bpm/2; let i=0; const t0=ac.currentTime+.08;
+  const iv=setInterval(()=>{ while(t0+i*e < ac.currentTime+.25){ const t=t0+i*e, s=i%64, bar=s>>3, k=s&7;
+      const m=CHIP.mel[bar][k]; if(m) chipTone(m,"square",t,e*.95,out,.09);
+      const b=CHIP.bass[bar]; chipTone(k%2? b+12 : b,"triangle",t,e*.9,out,.22);
+      if(k%2){ const n=ac.createBufferSource(); n.buffer=noiseBuf; const f=ac.createBiquadFilter(); f.type="highpass"; f.frequency.value=7000; const g=ac.createGain();
+        g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.04); n.connect(f).connect(g).connect(out); n.start(t,Math.random()*.5); n.stop(t+.05); }
+      if(k===0||k===4){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(40,t+.12);
+        g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.14); o.connect(g).connect(out); o.start(t); o.stop(t+.15); }
+      i++; } },30);
+  chip={iv,out}; $("hMus").setAttribute("aria-pressed","true");
+}
+function chipStop(){ if(!chip) return; clearInterval(chip.iv); chip.out.gain.setTargetAtTime(0,ac.currentTime,.12); const o=chip.out; setTimeout(()=>o.disconnect(),800); chip=null; $("hMus").setAttribute("aria-pressed","false"); }
+$("hMus").onclick=e=>{ e.stopPropagation(); chip ? chipStop() : chipStart(); };
+$("home").addEventListener("pointerdown",e=>{ if(e.target.closest("#hPlay,#hMus")) return; if(ac && ac.resume) ac.resume(); chipStart(); });
+
 /* ---------- écran d'accueil ---------- */
-function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; }
+function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; try{ chipStart(); }catch(e){} }
 $("hPlay").onclick=()=>{
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
-  S.started=1; save(); whoosh();
+  S.started=1; save(); chipStop(); whoosh();
   const H=$("home"); go(0); setTimeout(()=>{ H.hidden=true; }, 1100);   // l'accueil reste dessous tant que les bandes ne couvrent pas l'écran
 };
 
