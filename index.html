@@ -530,7 +530,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .foot{position:fixed;left:10px;bottom:8px;z-index:70;font-size:14px;background:#fff;color:#2a2140;border:0;border-radius:10px;padding:6px 12px;min-height:40px;opacity:.6}
 </style>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Vidéo">
-  <div class="mbox"><h2 id="mTitle" hidden>VOICI LE MESSAGE EN ENTIER 👇</h2><div id="media"></div>
+  <div class="mbox"><h2 id="mTitle" hidden></h2><div id="media"></div>
     <div class="row"><button class="btn main" id="closeM">OK REFERMER 🫡</button></div></div>
 </div>
 <canvas id="confetti" hidden></canvas>
@@ -891,7 +891,7 @@ async function openMedia(o, el, v){
   v.addEventListener("ended",()=>{ if(v.dataset.go) setTimeout(closeMedia, o>=0?350:900); });
   v.addEventListener("click",()=>{ v.currentTime=0; v.play().catch(()=>{}); });
   m.appendChild(v);
-  $("mTitle").hidden = o>=0;
+  $("mTitle").hidden = true;
   $("closeM").textContent = o<0 ? "FERMER 🫡" : (o<S.found ? "REMETTRE DANS LE PAQUET 🫡" : "OK REFERMER 🫡");
   $("modal").hidden=false;
   await fly(origin,false);
