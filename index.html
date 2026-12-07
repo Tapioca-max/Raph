@@ -584,7 +584,7 @@ function pop(x,y,emo){
   s.style.left=(x-20)+"px"; s.style.top=(y-30)+"px"; s.style.setProperty("--dx",(Math.random()*120-60)+"px"); s.style.setProperty("--rot",(Math.random()*120-60)+"deg");
   document.body.appendChild(s); setTimeout(()=>s.remove(),900);
 }
-function big(emo){ const d=document.createElement("div"); d.className="big"; d.textContent=emo; document.body.appendChild(d); setTimeout(()=>d.remove(),700); }
+function big(emo,cls){ const d=document.createElement("div"); d.className="big"+(cls?" "+cls:""); d.textContent=emo; document.body.appendChild(d); setTimeout(()=>d.remove(),700); }
 function shake(){ const s=document.querySelector(".stage:not([hidden])"); if(!s) return; s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); }
 
 /* ---------- son ---------- */
@@ -605,6 +605,17 @@ function ding(big){ // son de réussite, façon pièce d'arcade
   const t=ac.currentTime, g=ac.createGain(); g.connect(ac.destination);
   g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(big?.16:.09,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+(big?.45:.28));
   [[988,0],[1319,.07]].concat(big?[[1760,.14]]:[]).forEach(([f,d])=>{ const o=ac.createOscillator(); o.type="square"; o.frequency.value=f; o.connect(g); o.start(t+d); o.stop(t+d+(big?.32:.2)); });
+}
+function shySound(){ // petit « ooh~ » gêné + scintillement
+  ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime;
+  [[520,880,0],[660,1100,.28]].forEach(([a,b,d])=>{ const o=ac.createOscillator(), g=ac.createGain(), l=ac.createOscillator(), lg=ac.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(a,t+d); o.frequency.exponentialRampToValueAtTime(b,t+d+.24);
+    l.frequency.value=9; lg.gain.value=18; l.connect(lg).connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t+d); g.gain.linearRampToValueAtTime(.16,t+d+.04); g.gain.exponentialRampToValueAtTime(.001,t+d+.3);
+    o.connect(g).connect(ac.destination); o.start(t+d); l.start(t+d); o.stop(t+d+.32); l.stop(t+d+.32); });
+  [1760,2093,2637].forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(), tt=t+.62+i*.07; o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(.06,tt); g.gain.exponentialRampToValueAtTime(.001,tt+.35); o.connect(g).connect(ac.destination); o.start(tt); o.stop(tt+.36); });
 }
 function boing(){ // son de fausse note
   ac = ac || new (window.AudioContext||window.webkitAudioContext)();
@@ -860,13 +871,13 @@ $("pcards").addEventListener("click", e=>{
     return;
   }
   if(id==="faker"){
-    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); aura(10000); jingle(); big("🐐");
+    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); aura(10000); jingle(); big("🐐","goat");
     for(let i=0;i<8;i++) pop(cx,cy,pick(["🐐","👑","🔥","✨"]));
     qsay("FAKER. LE GOAT. INCONTESTABLE 🐐👑");
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
     setTimeout(()=>go(6), 4800);
   } else if(id==="sacha"){
-    c.classList.add("shy","blushed"); setTimeout(()=>c.classList.add("grey"),1500); aura(500); big("😳");
+    c.classList.add("shy","blushed"); setTimeout(()=>c.classList.add("grey"),1500); aura(500); big("😳"); shySound();
     for(let i=0;i<6;i++) pop(cx,cy,pick(["💕","😳","🥹","👉👈","💖"]));
     qsay(SHY[Math.min(shyN++,SHY.length-1)],"shy");
   } else {
