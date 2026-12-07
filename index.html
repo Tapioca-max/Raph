@@ -1423,7 +1423,7 @@ function show(n){
   if(n===4){ S.stage=Math.max(S.stage,5); save(); startRewind(); return; }
   if(n===5){ document.body.classList.add("calm"); showFinal(); return; }
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT."); } }
-  if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(); else $("againBox").hidden=true; }
+  if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(!S.quiz); else $("againBox").hidden=true; }
   if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz(); if(!S.quiz){ if(!$("intro").hidden) $("pcards").classList.add("pre"); else quizReveal(); }
     if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f) f.classList.add("goat"); qsay("FAKER. LE GOAT. INCONTESTABLE."); } }
   scrollTo(0,0);
