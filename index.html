@@ -222,6 +222,20 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .choir{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.5vw,14px);width:min(100%,760px);margin-top:26px;padding:18px 12px 0;border:5px solid #000;border-radius:26px 26px 8px 8px;box-shadow:10px 10px 0 #000;
  background:#a993f5}
 @media(max-width:560px){.choir{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}}
+.choir{position:relative;transition:box-shadow .5s,background .6s}
+.choir::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;
+ background:radial-gradient(circle at 50% 120%,rgba(120,200,255,.9),transparent 60%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0 12deg,rgba(255,255,255,.18) 12deg 15deg);mix-blend-mode:screen}
+.choir.lv1::before{opacity:.15}.choir.lv2::before{opacity:.28}.choir.lv3::before{opacity:.42}.choir.lv4::before{opacity:.56}.choir.lv5::before{opacity:.72}.choir.lv6::before{opacity:.9}
+.choir.lv1{box-shadow:10px 10px 0 #000,0 0 18px rgba(120,200,255,.3)}.choir.lv2{box-shadow:10px 10px 0 #000,0 0 26px rgba(120,200,255,.45)}
+.choir.lv3{box-shadow:10px 10px 0 #000,0 0 34px rgba(120,200,255,.6)}.choir.lv4{box-shadow:10px 10px 0 #000,0 0 44px rgba(140,210,255,.7)}
+.choir.lv5{box-shadow:10px 10px 0 #000,0 0 56px rgba(160,220,255,.8)}.choir.lv6{box-shadow:10px 10px 0 #000,0 0 80px 10px rgba(180,230,255,.95)}
+.choir.magic::before{opacity:1;animation:spinr 6s linear infinite}
+.choir.magic{background:#6c8cf5}
+.singer.good svg{filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 12px #ffe680)}
+.tring{position:fixed;z-index:50;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #bfe6ff;box-shadow:0 0 14px #8fd0ff;pointer-events:none;animation:tring .8s ease-out forwards}
+@keyframes tring{to{transform:scale(7);opacity:0;border-width:1px}}
+.fnote{position:fixed;z-index:50;pointer-events:none;font-size:26px;color:#fff;text-shadow:0 0 10px #8fd0ff;animation:fnote 1.6s ease-out forwards}
+@keyframes fnote{to{transform:translate(var(--dx),-160px) rotate(var(--rt));opacity:0}}
 .singer{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;touch-action:manipulation;user-select:none;transition:transform .1s}
 .singer svg{width:100%;max-width:84px;height:auto;overflow:visible;filter:drop-shadow(3px 3px 0 #000)}
 .singer .mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.25);transition:transform .12s}
@@ -423,6 +437,18 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 </section>
 
 <style>
+.wipe{position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+.wipe b{position:absolute;left:-5%;width:110%;height:26%;transform:translateX(-110%) skewX(-12deg);box-shadow:0 6px 0 #000}
+.wipe b:nth-child(1){top:-1%;background:#ff4fa3}.wipe b:nth-child(2){top:24%;background:#ffd23f}
+.wipe b:nth-child(3){top:49%;background:#29d3e0}.wipe b:nth-child(4){top:74%;background:#7b5cf0}
+.wipe .wl{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;opacity:0}
+.wipe .wl small{display:inline-block;font:24px Bangers,Impact,sans-serif;letter-spacing:.08em;background:#fff;border:3px solid #000;border-radius:10px;padding:0 12px;transform:rotate(-3deg)}
+.wipe .wl strong{display:block;margin-top:10px;font:clamp(42px,10vw,84px)/1 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#fff;-webkit-text-stroke:2px #000;text-shadow:5px 5px 0 #000;padding:0 16px}
+.wipe .wl i{display:block;font-style:normal;font-size:clamp(50px,12vw,80px);margin-top:8px}
+</style>
+<div class="wipe" id="wipe" hidden aria-hidden="true"><b></b><b></b><b></b><b></b><div class="wl" id="wl"><div><small id="wlN">JEU 2/5</small><strong id="wlT"></strong><i id="wlI"></i></div></div></div>
+
+<style>
 .modal{position:fixed;inset:0;z-index:60;background:rgba(42,33,64,.8);display:grid;place-items:center;padding:16px}
 .modal:not([hidden]) .mbox{animation:mpop .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes mpop{from{transform:scale(.85);opacity:0}}
@@ -557,7 +583,7 @@ function reset(msg=true){ seq=[]; paintDots(); if(msg) say("Appuie sur une touch
 function win(){
   done = true; $("dots").classList.add("win"); say("…attends… 👀"); aura(10000);
   setTimeout(()=>{ jingle(); big("🧠"); }, 500);
-  setTimeout(()=>{ say("IL L'A TROUVÉE 🗿🔥"); $("pianoBtns").hidden=true; $("clue").hidden=true; $("winBox").hidden=false; S.stage=Math.max(S.stage,1); save(); setTimeout(()=>show(1), 2600); }, 2700);
+  setTimeout(()=>{ say("IL L'A TROUVÉE 🗿🔥"); $("pianoBtns").hidden=true; $("clue").hidden=true; $("winBox").hidden=false; S.stage=Math.max(S.stage,1); save(); setTimeout(()=>go(1), 2600); }, 2700);
 }
 keysEl.addEventListener("pointerdown", e=>{
   const k=e.target.closest(".key"); if(!k) return; e.preventDefault();
@@ -692,20 +718,15 @@ async function finalPop(v){
   document.body.appendChild(box);
   const anim=(el,k,o)=>calm()?Promise.resolve():el.animate(k,o).finished.catch(()=>{});
   await anim(box,[{transform:"scale(.2)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,1.3,.4,1)"});
-  const cur=document.createElement("div"); cur.className="cursor";
-  cur.innerHTML='<svg viewBox="0 0 24 34"><path d="M2 2 L2 27 L8.5 21 L13 31 L17 29 L12.6 19.5 L21 19.5 Z" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/></svg>';
-  document.body.appendChild(cur);
-  const r=pl.getBoundingClientRect(), tx=r.left+r.width/2-4, ty=r.top+r.height/2-4;
-  await anim(cur,[{transform:`translate(${innerWidth+20}px,${innerHeight+20}px)`},{transform:`translate(${tx+60}px,${ty+90}px)`,offset:.7},{transform:`translate(${tx}px,${ty}px)`}],{duration:1100,easing:"cubic-bezier(.4,0,.2,1)",fill:"forwards"});
-  await anim(cur,[{transform:`translate(${tx}px,${ty}px) scale(1)`},{transform:`translate(${tx}px,${ty}px) scale(.8)`},{transform:`translate(${tx}px,${ty}px) scale(1)`}],{duration:220,fill:"forwards"});
-  const rp=document.createElement("div"); rp.className="ripple"; rp.style.left=(tx+4)+"px"; rp.style.top=(ty+4)+"px"; document.body.appendChild(rp); setTimeout(()=>rp.remove(),600);
-  pl.classList.add("gone");
-  v.dataset.go="1"; v.currentTime=0; v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); v.controls=true; });
-  anim(cur,[{transform:`translate(${tx}px,${ty}px)`,opacity:1},{transform:`translate(${tx+80}px,${ty+160}px)`,opacity:0}],{duration:700,delay:300,fill:"forwards"}).then(()=>cur.remove());
+  pl.style.pointerEvents="auto"; pl.style.cursor="pointer"; pl.setAttribute("role","button"); pl.setAttribute("aria-label","Lire le message");
+  pl.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:900,iterations:Infinity});
+  const start=()=>{ if(v.dataset.go) return; pl.classList.add("gone"); pl.getAnimations().forEach(a=>a.cancel());
+    v.dataset.go="1"; v.currentTime=0; v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); v.controls=true; }); };
+  pl.addEventListener("click",start); v.addEventListener("click",start);
   let closed=false;
   const close=async()=>{ if(closed) return; closed=true; v.pause();
     await anim(box,[{transform:"none",opacity:1},{transform:"scale(.2)",opacity:0}],{duration:280,easing:"ease-in",fill:"forwards"});
-    box.remove(); if(!S.quiz) setTimeout(()=>show(2),500); };
+    box.remove(); if(!S.quiz) setTimeout(()=>go(2),300); };
   v.addEventListener("ended",()=>setTimeout(close,700));
   v.addEventListener("error",()=>setTimeout(close,1500));
 }
@@ -766,7 +787,7 @@ $("pcards").addEventListener("click", e=>{
     for(let i=0;i<8;i++) pop(cx,cy,pick(["🐐","👑","🔥","✨"]));
     qsay("FAKER. LE GOAT. INCONTESTABLE 🐐👑");
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
-    setTimeout(()=>show(6), 4800);
+    setTimeout(()=>go(6), 4800);
   } else if(id==="sacha"){
     c.classList.add("shy","blushed"); aura(500); big("😳");
     for(let i=0;i<6;i++) pop(cx,cy,pick(["💕","😳","🥹","👉👈","💖"]));
@@ -850,12 +871,19 @@ const CHINTS=[
 ];
 function csay(t,cls){ const s=$("csay"); s.textContent=t; s.className="say"+(cls?" "+cls:""); }
 function cdots(){ [...$("cdots").children].forEach((d,i)=>d.classList.toggle("on",i<cpos)); }
+
+function choirLevel(){ const c=$("choir"); for(let i=1;i<=6;i++) c.classList.toggle("lv"+i, cpos===i); }
+function timeRing(x,y){ const r=document.createElement("div"); r.className="tring"; r.style.left=x+"px"; r.style.top=y+"px"; document.body.appendChild(r); setTimeout(()=>r.remove(),850); }
+function floatNote(el){ if(!el) return; const r=el.getBoundingClientRect(), n=document.createElement("span"); n.className="fnote"; n.textContent=pick(["♪","♫","♩","♬"]);
+  n.style.left=(r.left+r.width/2-8)+"px"; n.style.top=(r.top+10)+"px"; n.style.setProperty("--dx",(Math.random()*80-40)+"px"); n.style.setProperty("--rt",(Math.random()*60-30)+"deg");
+  document.body.appendChild(n); setTimeout(()=>n.remove(),1650); }
 function singAnim(m,ms=450){ const el=document.querySelector(`.singer[data-m="${m}"]`); if(!el) return; el.classList.add("sing"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("sing"),ms); }
 function playTheme(){
   const b=.52; let t=.4;
   PADS.forEach(([ns,st,len])=>ns.forEach(n=>choir(n,.4+st*b,len*b,n<45?.10:.07,"u",4)));
   ALTO.reduce((tt,[m,l])=>{ choir(m,tt,l*b*.97,.09,"o",4); return tt+l*b; },.4);
-  THEME.forEach(([m,l])=>{ choir(m,t,l*b*.97,.2,"a",6); const at=t; setTimeout(()=>singAnim(m,l*b*900),at*1000); t+=l*b; });
+  $("choir").classList.add("magic");
+  THEME.forEach(([m,l])=>{ choir(m,t,l*b*.97,.2,"a",6); const at=t; setTimeout(()=>{ singAnim(m,l*b*900); const el=document.querySelector(`.singer[data-m="${m}"]`); floatNote(el); floatNote(el); },at*1000); t+=l*b; });
   return t+.6;
 }
 $("choir").addEventListener("pointerdown", e=>{
@@ -863,7 +891,7 @@ $("choir").addEventListener("pointerdown", e=>{
   const m=+k.dataset.m; choir(m,0,.55); singAnim(m);
   const r=k.getBoundingClientRect(), x=r.left+r.width/2, y=r.top;
   if(m===MOTIF[cpos]){
-    cpos++; cdots(); aura(100); pop(x,y,pick(["🎵","🎶","✨","🔥"]));
+    cpos++; cdots(); aura(100); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
     if(cpos===MOTIF.length){
       cDone=true; S.chord=1; save(); aura(10000); csay("OUIII 😭 LA CHORALE SE SOUVIENT… écoute 🎶"); $("cdots").classList.add("win");
       const end=playTheme();
@@ -875,7 +903,7 @@ $("choir").addEventListener("pointerdown", e=>{
   }
   const d=m-MOTIF[cpos], near=Math.abs(d)<=2;
   csay((d>0?(near?"presque, un poil trop aigu 😭":pick(["TROP AIGU 💀","t'es en mode soprano là 😩"])):(near?"presque, un poil trop grave 😭":pick(["TROP GRAVE 💀","on dirait un baryton enrhumé 🤧"])))+" → on recommence 🔁","bad");
-  cpos=0; cdots(); aura(-300); setTimeout(boing,250); shake(); big(pick(["💀","😭","❌"]));
+  cpos=0; cdots(); choirLevel(); aura(-300); setTimeout(boing,250); shake(); big(pick(["💀","😭","❌"]));
   $("cdots").classList.remove("shake"); void $("cdots").offsetWidth; $("cdots").classList.add("shake");
 });
 $("choir").addEventListener("keydown", e=>{ const k=e.target.closest(".singer"); if(k&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); k.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); } });
@@ -907,7 +935,7 @@ function startRewind(){
 }
 function lullaby(){   // « joyeux anniversaire » tout doux, en chœur
   const b=.5, mel=[[62,.75],[62,.25],[64,1],[62,1],[67,1],[66,2],[62,.75],[62,.25],[64,1],[62,1],[69,1],[67,2],[62,.75],[62,.25],[74,1],[71,1],[67,1],[66,1],[64,2],[72,.75],[72,.25],[71,1],[67,1],[69,1],[67,3]];
-  const pads=[[[43,50,55,59],1,3],[[38,50,54,60],4,3],[[38,50,54,60],7,3],[[43,50,55,59],10,3],[[43,50,55,59],13,3],[[36,48,52,55],16,3],[[43,50,55,59],19,1.5],[[38,50,54,60],20.5,1.5],[[43,50,55,59],22,3.5]]; // sol majeur : G | D7 | D7 | G | G | C | G D7 | G
+  const pads=[[[43,50,55,59],1,3],[[38,50,54,60],4,3],[[38,50,54,60],7,3],[[43,50,55,59],10,3],[[43,50,55,59],13,3],[[36,48,52,55],16,4],[[43,50,55,59],20,2],[[38,50,54,60],22,1],[[43,50,55,59],23,3.5]]; // sol majeur : G | D7 | D7 | G | G | C | G D7 | G
   pads.forEach(([ns,st,l])=>ns.forEach(n=>choir(n,.3+st*b,l*b,.06,"u",3)));
   let t=.3; mel.forEach(([m,l])=>{ choir(m,t,l*b*.95,.12,"o",4); t+=l*b; });
   return t;
@@ -1010,7 +1038,7 @@ function rWin(){
   const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["🇧🇷","💃","🔥","🥁","✨"]));
   if(rAudio){ try{ rAudio.currentTime=61.3; }catch(e){} }   // juste avant le gros drop du morceau
   later(()=>{ $("club").classList.add("party"); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
-  later(()=>{ show(3); }, 1300+6500);
+  later(()=>{ go(3); }, 1300+6500);
 }
 function rEq(){
   const cv=$("eq"), x=cv.getContext("2d"), data=new Uint8Array(rAn.frequencyBinCount);
@@ -1049,6 +1077,27 @@ function intro(n){
 $("iOk").onclick = ()=>{ $("intro").hidden=true; if(!$("s-quiz").hidden && !S.quiz) quizReveal(); };
 const gameDone = n => n===0 ? (done||S.stage>=1) : n===1 ? S.found>=N : n===2 ? !!S.quiz : n===3 ? !!S.chord : n===6 ? !!S.rhythm : true;
 
+/* ---------- transition entre les jeux ---------- */
+function whoosh(){ try{ bus(); const t=ac.currentTime, s=ac.createBufferSource(); s.buffer=noiseBuf; const f=ac.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.4;
+  f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(4000,t+.45); const g=ac.createGain(); g.gain.setValueAtTime(.001,t); g.gain.linearRampToValueAtTime(.35,t+.2); g.gain.exponentialRampToValueAtTime(.001,t+.6);
+  s.connect(f).connect(g).connect(master); s.start(t); s.stop(t+.65); }catch(e){} }
+function go(n){
+  const W=$("wipe"), bands=[...W.querySelectorAll("b")], L=$("wl");
+  const k={0:0,1:1,2:2,6:3,3:4}[n];
+  if(k===undefined || calm()){ show(n); return; }
+  $("wlN").textContent=`JEU ${k+1}/5`; $("wlT").textContent=INTRO[k].t; $("wlI").textContent=INTRO[k].ico;
+  W.hidden=false; whoosh();
+  const ease="cubic-bezier(.75,0,.25,1)";
+  bands.forEach((b,i)=>b.animate([{transform:"translateX(-110%) skewX(-12deg)"},{transform:"translateX(0) skewX(-12deg)"}],{duration:450,delay:i*70,easing:ease,fill:"forwards"}));
+  L.animate([{opacity:0,transform:"scale(.4) rotate(-8deg)"},{opacity:1,transform:"scale(1.08) rotate(2deg)",offset:.7},{opacity:1,transform:"none"}],{duration:500,delay:420,easing:"ease-out",fill:"forwards"});
+  setTimeout(()=>{
+    show(n); whoosh();
+    L.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(1.3)"}],{duration:300,easing:"ease-in",fill:"forwards"});
+    bands.forEach((b,i)=>b.animate([{transform:"translateX(0) skewX(-12deg)"},{transform:"translateX(110%) skewX(-12deg)"}],{duration:450,delay:150+i*70,easing:ease,fill:"forwards"}));
+    setTimeout(()=>{ W.hidden=true; }, 150+3*70+480);
+  }, 420+500+800);
+}
+
 /* ---------- navigation ---------- */
 function show(n){
   $("intro").hidden = true;
@@ -1065,10 +1114,10 @@ function show(n){
   scrollTo(0,0);
 }
 $("replay").onclick = ()=>$("resetAll").click();
-$("resetAll").onclick = ()=>{ rReset(); $("intro").hidden=true; timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; popping=false; document.querySelectorAll(".popv").forEach(b=>b.remove()); $("modal").hidden=true; $("media").innerHTML=""; S={stage:0,found:0,aura:0}; save(); qDone=false; shyN=0; fakerAsk=0; $("qPop").hidden=true; $("quizWin").hidden=true; qsay("Choisis ton champion 👇"); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); chintLvl=0; $("chordWin").hidden=true; $("cclue").hidden=true; $("chintBtn").textContent="Indice"; csay("Touche un choriste pour le faire chanter 🎤"); $("auraN").textContent="0"; done=false; errors=0; hintLvl=0; reset();
+$("resetAll").onclick = ()=>{ rReset(); $("intro").hidden=true; timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; popping=false; document.querySelectorAll(".popv").forEach(b=>b.remove()); $("modal").hidden=true; $("media").innerHTML=""; S={stage:0,found:0,aura:0}; save(); qDone=false; shyN=0; fakerAsk=0; $("qPop").hidden=true; $("quizWin").hidden=true; qsay("Choisis ton champion 👇"); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; chintLvl=0; $("chordWin").hidden=true; $("cclue").hidden=true; $("chintBtn").textContent="Indice"; csay("Touche un choriste pour le faire chanter 🎤"); $("auraN").textContent="0"; done=false; errors=0; hintLvl=0; reset();
   $("dots").classList.remove("win"); $("pianoBtns").hidden=false; $("winBox").hidden=true; $("clue").hidden=true; $("hintBtn").textContent="Indice";
   $("againBox").hidden=true; $("confetti").hidden=true; history.replaceState(null,"",location.pathname); show(0); };
-const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter 🎤"); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); };
+const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter 🎤"); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); };
 addEventListener("hashchange", route); route();
 }
 </script>
