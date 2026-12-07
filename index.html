@@ -1129,7 +1129,7 @@ function go(n){
 function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; }
 $("hPlay").onclick=()=>{
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
-  S.started=1; save(); jingle();
+  S.started=1; save(); whoosh();
   const H=$("home"); H.classList.add("out"); setTimeout(()=>{ H.hidden=true; }, 600);
   setTimeout(()=>go(0), 250);
 };
