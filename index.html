@@ -789,7 +789,7 @@ function play(m,x,y){
   tone(m);
   const want = START + PAT[seq.length];
   if(m===want){
-    seq.push(m); paintDots(); aura(100); setTimeout(()=>ding(),60); pop(x,y,pick(["🔥","🗿","✨","🧠","🍳","💯"]));
+    seq.push(m); paintDots(); aura(100); pop(x,y,pick(["🔥","🗿","✨","🧠","🍳","💯"]));
     if(seq.length===PAT.length) return win();
     say(seq.length===1 ? pick(["Bon départ.","C'est parti."]) : pick(["Oui.","Continue.","C'est ça.","Bien.","Encore."]));
     return;
@@ -1114,7 +1114,7 @@ $("choir").addEventListener("pointerdown", e=>{
   const m=+k.dataset.m; choir(m,0,.55); singAnim(m);
   const r=k.getBoundingClientRect(), x=r.left+r.width/2, y=r.top;
   if(m===MOTIF[cpos]){
-    cpos++; cdots(); aura(100); setTimeout(()=>ding(),80); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
+    cpos++; cdots(); aura(100); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
     if(cpos===MOTIF.length){
       cDone=true; S.chord=1; save(); aura(10000); csay("LA CHORALE SE SOUVIENT… écoute."); $("cdots").classList.add("win");
       const end=playTheme();
@@ -1320,14 +1320,14 @@ function go(n){
   $("wlN").textContent=`JEU ${k+1}/5`; $("wlT").textContent=INTRO[k].t; $("wlI").textContent=INTRO[k].ico;
   W.hidden=false; whoosh();
   const ease="cubic-bezier(.75,0,.25,1)";
-  bands.forEach((b,i)=>b.animate([{transform:"translateX(-110%) skewX(-12deg)"},{transform:"translateX(0) skewX(-12deg)"}],{duration:450,delay:i*70,easing:ease,fill:"forwards"}));
-  L.animate([{opacity:0,transform:"scale(.4) rotate(-8deg)"},{opacity:1,transform:"scale(1.08) rotate(2deg)",offset:.7},{opacity:1,transform:"none"}],{duration:500,delay:420,easing:"ease-out",fill:"forwards"});
+  bands.forEach((b,i)=>b.animate([{transform:"translateX(-110%) skewX(-12deg)"},{transform:"translateX(0) skewX(-12deg)"}],{duration:600,delay:i*90,easing:ease,fill:"forwards"}));
+  L.animate([{opacity:0,transform:"scale(.4) rotate(-8deg)"},{opacity:1,transform:"scale(1.08) rotate(2deg)",offset:.7},{opacity:1,transform:"none"}],{duration:600,delay:560,easing:"ease-out",fill:"forwards"});
   setTimeout(()=>{
     show(n); whoosh();
     L.animate([{opacity:1,transform:"none"},{opacity:0,transform:"scale(1.3)"}],{duration:300,easing:"ease-in",fill:"forwards"});
-    bands.forEach((b,i)=>b.animate([{transform:"translateX(0) skewX(-12deg)"},{transform:"translateX(110%) skewX(-12deg)"}],{duration:450,delay:150+i*70,easing:ease,fill:"forwards"}));
-    setTimeout(()=>{ W.hidden=true; }, 150+3*70+480);
-  }, 420+500+800);
+    bands.forEach((b,i)=>b.animate([{transform:"translateX(0) skewX(-12deg)"},{transform:"translateX(110%) skewX(-12deg)"}],{duration:600,delay:200+i*90,easing:ease,fill:"forwards"}));
+    setTimeout(()=>{ W.hidden=true; }, 200+3*90+640);
+  }, 560+600+1400);
 }
 
 /* thème 8-bit de l'accueil */
