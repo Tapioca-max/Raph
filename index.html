@@ -225,7 +225,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 @media(max-width:560px){.choir{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}}
 .choir{position:relative;transition:box-shadow .5s,background .6s}
 #s-chord{overflow:hidden}
-#s-chord::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s;
+#s-chord::before{content:"";position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s;
  background:radial-gradient(circle at 50% 55%,rgba(120,200,255,.55),rgba(60,90,200,.25) 35%,transparent 65%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0 10deg,rgba(190,225,255,.16) 10deg 13deg);
  animation:spinr 18s linear infinite}
 #s-chord.lv1::before{opacity:.15}#s-chord.lv2::before{opacity:.3}#s-chord.lv3::before{opacity:.45}#s-chord.lv4::before{opacity:.6}#s-chord.lv5::before{opacity:.78}#s-chord.lv6::before{opacity:.95}
