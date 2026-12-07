@@ -574,6 +574,12 @@ function tone(m, when=0, dur=1.3){
   });
   lp.connect(g).connect(ac.destination);
 }
+function ding(big){ // son de réussite, façon pièce d'arcade
+  ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime, g=ac.createGain(); g.connect(ac.destination);
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(big?.16:.09,t+.01); g.gain.exponentialRampToValueAtTime(.001,t+(big?.45:.28));
+  [[988,0],[1319,.07]].concat(big?[[1760,.14]]:[]).forEach(([f,d])=>{ const o=ac.createOscillator(); o.type="square"; o.frequency.value=f; o.connect(g); o.start(t+d); o.stop(t+d+(big?.32:.2)); });
+}
 function boing(){ // son de fausse note
   ac = ac || new (window.AudioContext||window.webkitAudioContext)();
   const t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain();
@@ -611,7 +617,7 @@ function play(m,x,y){
   tone(m);
   const want = START + PAT[seq.length];
   if(m===want){
-    seq.push(m); paintDots(); aura(100); pop(x,y,pick(["🔥","🗿","✨","🧠","🍳","💯"]));
+    seq.push(m); paintDots(); aura(100); setTimeout(()=>ding(),60); pop(x,y,pick(["🔥","🗿","✨","🧠","🍳","💯"]));
     if(seq.length===PAT.length) return win();
     say(seq.length===1 ? pick(["ok ok le départ est valide 🔥","W départ 🗿"]) : pick(["W","ça cook 🍳","LET HIM COOK 🔥","+100 aura 📈","il est en train de cook là","ça ressemble à un truc 👀"]));
     return;
@@ -716,7 +722,7 @@ function judge(o){
   if(o===null || o<S.found) return;
   const el=document.querySelector(`.gift[data-o="${o}"]`), g=$("gsay");
   if(o===S.found){
-    S.found++; save(); renderGifts(); aura(1000);
+    S.found++; save(); renderGifts(); aura(1000); ding(true);
     const r=el.getBoundingClientRect(); for(let i=0;i<5;i++) pop(r.left+r.width/2,r.top+r.height/2,pick(["🔥","🗿","✨","🎉"]));
     g.classList.remove("bad");
     if(S.found===N){ g.textContent="LE MESSAGE EST COMPLET 🗿🔥"; setTimeout(()=>finale(true),700); }
@@ -936,7 +942,7 @@ $("choir").addEventListener("pointerdown", e=>{
   const m=+k.dataset.m; choir(m,0,.55); singAnim(m);
   const r=k.getBoundingClientRect(), x=r.left+r.width/2, y=r.top;
   if(m===MOTIF[cpos]){
-    cpos++; cdots(); aura(100); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
+    cpos++; cdots(); aura(100); setTimeout(()=>ding(),80); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
     if(cpos===MOTIF.length){
       cDone=true; S.chord=1; save(); aura(10000); csay("OUIII 😭 LA CHORALE SE SOUVIENT… écoute 🎶"); $("cdots").classList.add("win");
       const end=playTheme();
@@ -1069,7 +1075,7 @@ function rTap(l){
     let ok = d1>.1 && d1<1.1 && d2>.05 && d2<.7 && d2<=d1*1.25;
     if(ok && rLastP){ const per=a.t-rLastP; if(per>.45 && per<2.6){ if(rPeriod && (per/rPeriod<.6||per/rPeriod>1.6)) ok=false; rPeriod = rPeriod ? rPeriod*.6+per*.4 : per; } }
     rLastP=a.t;
-    if(ok){ rLvl=Math.min(TARGET,rLvl+1); rApply(); rJ(pick(["oh… ça bouge","encore !","c'est ça","ça monte…","OUI","continue !"]));
+    if(ok){ rLvl=Math.min(TARGET,rLvl+1); rApply(); setTimeout(()=>ding(),120); rJ(pick(["oh… ça bouge","encore !","c'est ça","ça monte…","OUI","continue !"]));
       if(rLvl>=TARGET) rWin(); }
     else { rLvl=Math.max(0,rLvl-2); rApply(); rJ("garde le même tempo…"); }
   } else if(c.l==="C" && b.l==="C" && a.l==="C"){ rLvl=Math.max(0,rLvl-2); rApply(); rLastP=0; rPeriod=0; rJ(pick(["hmm, pas ce rythme-là","non… cherche encore","trop de petits sons"])); }
