@@ -124,18 +124,18 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .win-box{margin-top:22px}.win-box h2{font-size:clamp(44px,8vw,80px);animation:wob 2.5s ease-in-out infinite}
 </style>
 <section id="s-piano" class="stage">
-  <h1>SKIBIDI PIANO 🎹</h1>
+  <h1>LE PIANO MYSTÈRE</h1>
   <div class="card"><p class="lead">Trouve la bonne chanson et joue ses <b>6 premières notes</b> d'affilée. Une fausse note et tu recommences.</p></div>
   <div class="dots" id="dots"></div>
-  <div class="piano"><div class="brand">GRAND PIANO 3000</div><div class="keys" id="keys"></div></div>
-  <p class="say" id="say" aria-live="polite">Appuie sur une touche chef 🗿</p>
+  <div class="piano"><div class="brand">PIANO</div><div class="keys" id="keys"></div></div>
+  <p class="say" id="say" aria-live="polite">Appuie sur une touche.</p>
   <div class="row" id="pianoBtns">
     <button class="btn" id="hintBtn">Indice</button>
   </div>
   <p class="clue" id="clue" hidden></p>
   <div class="win-box" id="winBox" hidden>
-    <h2>W ÉNORME 🧠🔥</h2>
-    <div class="card"><p class="lead">+10 000 aura. Il a cook.</p></div>
+    <h2>BRAVO !</h2>
+    <div class="card"><p class="lead">Tu l'as trouvée.</p></div>
   </div>
 </section>
 
@@ -158,11 +158,11 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .note-in{opacity:0;transition:opacity .3s .2s}.gift.open .note-in{opacity:1}
 </style>
 <section id="s-gifts" class="stage" hidden>
-  <h1 id="giftTitle">TROUVE LE MESSAGE 🎁</h1>
+  <h1 id="giftTitle">TROUVE LE MESSAGE</h1>
   <div class="card"><p class="lead">Ouvre les paquets <b>dans le bon ordre</b> pour reconstituer le message. Une erreur et tout se referme.</p></div>
   <div class="score" id="score"></div>
-  <div class="slot-cap">ton message. touche une case pour réécouter</div>
-  <p class="say" id="gsay" aria-live="polite">Lequel t'ouvres en premier ? 🤔</p>
+  <div class="slot-cap">Touche une case pour réécouter.</div>
+  <p class="say" id="gsay" aria-live="polite">Lequel ouvres-tu en premier ?</p>
   <div class="row" id="againBox" hidden><button class="btn" id="playAll">REVOIR LE MESSAGE 🎤</button><button class="btn" id="replay">REJOUER 🔁</button></div>
   <div class="grid" id="grid"></div>
 </section>
@@ -209,13 +209,13 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .say.shy{background:#ffd3e6;color:#2a2140}
 </style>
 <section id="s-quiz" class="stage" hidden>
-  <h1>QUI EST LE MEILLEUR MIDLANER ? 🎮</h1>
+  <h1>QUI EST LE MEILLEUR MIDLANER ?</h1>
   <div class="card"><p class="lead">Qui est le meilleur midlaner ? Une seule bonne réponse.</p></div>
   <div class="pcards" id="pcards"></div>
-  <p class="say" id="qsay" aria-live="polite">Choisis ton champion 👇</p>
+  <p class="say" id="qsay" aria-live="polite">Choisis ton champion.</p>
   <div class="win-box" id="quizWin" hidden>
-    <h2>LE GOAT 🐐</h2>
-    <div class="card"><p class="lead">+10 000 aura. Évidemment que c'est Faker.</p></div>
+    <h2>BONNE RÉPONSE</h2>
+    <div class="card"><p class="lead">Évidemment que c'est Faker.</p></div>
   </div>
 </section>
 
@@ -246,7 +246,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .singer:focus-visible{outline:4px dashed var(--yel);outline-offset:3px}
 </style>
 <section id="s-chord" class="stage" hidden>
-  <h1>LA CHORALE ⏳</h1>
+  <h1>LA CHORALE</h1>
   <div class="card"><p class="lead">Fais chanter les choristes pour retrouver la mélodie : <b>6 notes</b> d'affilée. Une fausse note et tu recommences.</p></div>
   <div class="dots" id="cdots"></div>
   <div class="choir" id="choir"></div>
@@ -257,7 +257,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   <p class="clue" id="cclue" hidden></p>
   <div class="win-box" id="chordWin" hidden>
     <h2>LA CHORALE TE REMERCIE 🙏</h2>
-    <div class="card"><p class="lead">+10 000 aura. Le temps lui-même s'est arrêté pour t'écouter ⏳</p></div>
+    <div class="card"><p class="lead">Le temps s'est arrêté pour t'écouter.</p></div>
     <div class="card" style="transform:rotate(-3deg)"><p class="lead">…attends. Le temps recule ⏪</p></div>
   </div>
 </section>
@@ -389,7 +389,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 </div>
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="iTitle">
   <div class="ibox"><span class="num" id="iNum">JEU 1/4</span><div class="ico" id="iIco">🎹</div><h2 id="iTitle"></h2><p id="iText"></p>
-  <button class="btn main" id="iOk">OK, C'EST PARTI</button></div>
+  <button class="btn main" id="iOk">OK</button></div>
 </div>
 
 <style>
@@ -439,7 +439,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 </style>
 <section id="s-rhythm" class="stage" hidden>
   <div class="disco-ball"></div>
-  <h1>RÉVEILLE LA MUSIQUE 💤</h1>
+  <h1>RÉVEILLE LA MUSIQUE</h1>
   <div class="card"><p class="lead">Réveille la musique avec les deux boutons. À toi de trouver comment. Sur ordi : touches F et J.</p></div>
   <div class="wake"><div class="lbl"><span>MUSIQUE</span><span id="rLvl">ENDORMIE</span></div><div class="segs" id="segs"></div></div>
   <div class="club" id="club"><canvas id="eq"></canvas><div class="disco"></div>
@@ -571,7 +571,7 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .intro{background:rgba(5,5,20,.85)!important;backdrop-filter:none!important}
 .ibox h2{font-size:clamp(16px,4.6vw,26px)!important;line-height:1.4!important}
 .ibox .num{background:var(--pink)!important;color:#fff!important;border:3px solid #fff!important;border-radius:0!important;transform:none!important;font-size:11px!important;padding:6px 10px!important}
-.wipe b{box-shadow:none!important;transform:translateX(-110%)!important}
+.wipe b{box-shadow:none!important}
 .wipe b:nth-child(1){background:#ff3e7f!important}.wipe b:nth-child(2){background:#ffd400!important}.wipe b:nth-child(3){background:#00e5ff!important}.wipe b:nth-child(4){background:#7cff4f!important}
 .wipe .wl strong{font-size:clamp(18px,5vw,34px)!important;line-height:1.4;-webkit-text-stroke:0!important;text-shadow:3px 3px 0 #000!important;color:#fff!important}
 .wipe .wl small{border-radius:0!important;transform:none!important;font-size:12px!important;padding:6px 10px!important}
@@ -608,6 +608,8 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 .fpop .lbl{font-size:11px!important;line-height:1.5!important}
 .mbox,.fpop{background:#14143a!important}
 @media (max-width:600px){.stage h1{font-size:clamp(17px,5.4vw,26px)!important;padding:0 52px!important}.btn{font-size:11px!important}.btn.main{font-size:12px!important}.pad{font-size:11px!important}}
+.aura,.big,.pop,.fnote{display:none!important}
+.gift .cap{display:none}
 </style>
 <script>
 {
@@ -621,7 +623,7 @@ const CLIPS = [                        // dans l'ORDRE de la chanson
 ];
 const FINAL = "videos/final.mp4";        // le message complet, à la fin
 const COLORS = [["#ff9ec7","#ffe66d"],["#8fdcf0","#ff9ec7"],["#b8eb8f","#a993f5"],["#ffb877","#8fdcf0"],["#ffe66d","#ff9ec7"],["#b9a6f7","#b8eb8f"],["#ff8f8f","#ffe66d"],["#8fe8c0","#ff9ec7"]];
-const GIFT_NAMES = ["Kévin le paquet","Gros colis 🗿","Mystère 🤫","Sigma box","Le suspect 🤨","Chat gift","Mr. Carton","Rizzbox"];
+const GIFT_NAMES = ["","","","","","","",""];
 /* ====================== */
 
 const $ = id => document.getElementById(id);
@@ -702,22 +704,22 @@ function play(m,x,y){
   if(m===want){
     seq.push(m); paintDots(); aura(100); setTimeout(()=>ding(),60); pop(x,y,pick(["🔥","🗿","✨","🧠","🍳","💯"]));
     if(seq.length===PAT.length) return win();
-    say(seq.length===1 ? pick(["ok ok le départ est valide 🔥","W départ 🗿"]) : pick(["W","ça cook 🍳","LET HIM COOK 🔥","+100 aura 📈","il est en train de cook là","ça ressemble à un truc 👀"]));
+    say(seq.length===1 ? pick(["Bon départ.","C'est parti."]) : pick(["Oui.","Continue.","C'est ça.","Bien.","Encore."]));
     return;
   }
   errors++;
   const d = m - want, near = Math.abs(d)<=2;
-  say((d>0 ? (near?"presque frérot, un poil trop haut 😭":pick(["TROP HAUT 💀","t'es dans les nuages là ☁️","redescends sur terre chef"]))
-           : (near?"presque frérot, un poil trop bas 😭":pick(["TROP BAS 💀","remonte chef ⛏️","ça creuse là"])))+" → on recommence 🔁", true);
+  say((d>0 ? (near?"Presque, un peu trop haut.":pick(["Trop haut.","Plus bas."]))
+           : (near?"Presque, un peu trop bas.":pick(["Trop bas.","Plus haut."])))+" On recommence.", true);
   seq = []; paintDots(); aura(-500); boing(); shake(); big(pick(["💀","🤡","😭","❌"]));
   $("dots").classList.remove("shake"); void $("dots").offsetWidth; $("dots").classList.add("shake");
   if(errors>=5 && hintLvl<HINTS.length) $("hintBtn").classList.add("pulse");
 }
-function reset(msg=true){ seq=[]; paintDots(); if(msg) say("Appuie sur une touche chef 🗿"); }
+function reset(msg=true){ seq=[]; paintDots(); if(msg) say("Appuie sur une touche."); }
 function win(){
-  done = true; $("dots").classList.add("win"); say("…attends… 👀"); aura(10000);
+  done = true; $("dots").classList.add("win"); say("…"); aura(10000);
   setTimeout(()=>{ jingle(); big("🧠"); }, 500);
-  setTimeout(()=>{ say("IL L'A TROUVÉE 🗿🔥"); $("pianoBtns").hidden=true; $("clue").hidden=true; $("winBox").hidden=false; S.stage=Math.max(S.stage,1); save(); setTimeout(()=>go(1), 2600); }, 2700);
+  setTimeout(()=>{ say("TROUVÉ !"); $("pianoBtns").hidden=true; $("clue").hidden=true; $("winBox").hidden=false; S.stage=Math.max(S.stage,1); save(); setTimeout(()=>go(1), 2600); }, 2700);
 }
 keysEl.addEventListener("pointerdown", e=>{
   const k=e.target.closest(".key"); if(!k) return; e.preventDefault();
@@ -728,7 +730,7 @@ $("hintBtn").onclick = ()=>{
   $("hintBtn").classList.remove("pulse");
   const c=$("clue"); c.hidden=false; c.textContent = HINTS[Math.min(hintLvl,HINTS.length-1)];
   hintLvl++; aura(-50);
-  $("hintBtn").textContent = hintLvl>=HINTS.length ? "Plus d'indice" : "Un autre indice (-50 aura)";
+  $("hintBtn").textContent = hintLvl>=HINTS.length ? "Plus d'indice" : "Un autre indice";
 };
 
 /* ---------- cadeaux ---------- */
@@ -808,10 +810,10 @@ function judge(o){
     S.found++; save(); renderGifts(); aura(1000); ding(true);
     const r=el.getBoundingClientRect(); for(let i=0;i<5;i++) pop(r.left+r.width/2,r.top+r.height/2,pick(["🔥","🗿","✨","🎉"]));
     g.classList.remove("bad");
-    if(S.found===N){ g.textContent="LE MESSAGE EST COMPLET 🗿🔥"; setTimeout(()=>finale(true),700); }
-    else g.textContent = pick(["W choix 🔥","il cook 🍳","aura en hausse 📈","sigma move 🗿","ok t'es chaud"]);
+    if(S.found===N){ g.textContent="MESSAGE COMPLET !"; setTimeout(()=>finale(true),700); }
+    else g.textContent = pick(["Bien vu.","Exact.","C'est le bon."]);
   } else {
-    g.textContent = pick(["FAUX 💀 tout se referme, on recommence","L. retour au début frérot 🔁","nan. tous les paquets se referment 📉","raté, on reprend depuis le premier 😭"]);
+    g.textContent = pick(["Raté. Tout se referme, on recommence.","Pas le bon. Retour au début."]);
     g.classList.add("bad"); aura(-300); boing(); big("❌");
     S.found=0; save(); renderGifts();
     document.querySelectorAll(".gift").forEach(x=>{ x.classList.add("wiggle"); setTimeout(()=>x.classList.remove("wiggle"),650); });
@@ -874,7 +876,7 @@ function finale(live){
 function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const c=$("confetti"); c.hidden=false; const x=c.getContext("2d");
-  const W=c.width=innerWidth, H=c.height=innerHeight, em=["🗿","💀","🔥","🎂","🧠","🎉","🤡","✨"];
+  const W=c.width=innerWidth, H=c.height=innerHeight, em=["🟨","🟦","🟥","🟩","🟪","⭐"];
   const P=Array.from({length:50},()=>({x:Math.random()*W,y:-Math.random()*H,v:2+Math.random()*4,s:22+Math.random()*26,r:Math.random()*6,w:Math.random()*.2-.1,e:pick(em)}));
   const t0=performance.now();
   const step=t=>{ x.clearRect(0,0,W,H);
@@ -913,13 +915,13 @@ $("pcards").addEventListener("click", e=>{
              ["🧐","VRAIMENT SÛR ?","Y'a quand même une légende de 2017 juste à côté… tu l'as vue au moins ?"]][fakerAsk];
     $("qpI").textContent=Q[0]; $("qpT").textContent=Q[1]; $("qpX").textContent=Q[2]; $("qPop").hidden=false;
     $("qYes").onclick=()=>{ $("qPop").hidden=true; fakerAsk++; c.click(); };
-    $("qNo").onclick=()=>{ $("qPop").hidden=true; qsay("prends ton temps… regarde bien tous les tableaux 👀"); };
+    $("qNo").onclick=()=>{ $("qPop").hidden=true; qsay("Prends ton temps, regarde bien tous les tableaux."); };
     return;
   }
   if(id==="faker"){
     $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); aura(10000); jingle(); big("🐐");
     for(let i=0;i<8;i++) pop(cx,cy,pick(["🐐","👑","🔥","✨"]));
-    qsay("FAKER. LE GOAT. INCONTESTABLE 🐐👑");
+    qsay("FAKER. ÉVIDEMMENT.");
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
     setTimeout(()=>go(6), 4800);
   } else if(id==="sacha"){
@@ -928,7 +930,7 @@ $("pcards").addEventListener("click", e=>{
     qsay(SHY[Math.min(shyN++,SHY.length-1)],"shy");
   } else {
     c.classList.add("nope"); aura(-300); boing(); big("❌");
-    qsay(pick(["respectable. mais non 💀","bon joueur, mauvaise réponse 📉","presque… non en fait pas du tout","L. réfléchis plus fort 🧠"]),"bad");
+    qsay(pick(["Bon joueur, mauvaise réponse.","Non, réfléchis encore."]),"bad");
   }
 });
 
@@ -1027,23 +1029,23 @@ $("choir").addEventListener("pointerdown", e=>{
   if(m===MOTIF[cpos]){
     cpos++; cdots(); aura(100); setTimeout(()=>ding(),80); pop(x,y,pick(["🎵","🎶","✨","🔥"])); choirLevel(); timeRing(x,y+r.height/2); floatNote(k); k.classList.add("good"); setTimeout(()=>k.classList.remove("good"),900);
     if(cpos===MOTIF.length){
-      cDone=true; S.chord=1; save(); aura(10000); csay("OUIII 😭 LA CHORALE SE SOUVIENT… écoute 🎶"); $("cdots").classList.add("win");
+      cDone=true; S.chord=1; save(); aura(10000); csay("LA CHORALE SE SOUVIENT… écoute."); $("cdots").classList.add("win");
       const end=playTheme();
       setTimeout(()=>show(4), (end+.3)*1000);
       return;
     }
-    csay(pick(["la chorale approuve 🙏","ça chante juste 🎶","+100 aura 📈","continue maestro 🎼"]));
+    csay(pick(["Juste.","Continue.","La chorale approuve."]));
     return;
   }
   const d=m-MOTIF[cpos], near=Math.abs(d)<=2;
-  csay((d>0?(near?"presque, un poil trop aigu 😭":pick(["TROP AIGU 💀","t'es en mode soprano là 😩"])):(near?"presque, un poil trop grave 😭":pick(["TROP GRAVE 💀","on dirait un baryton enrhumé 🤧"])))+" → on recommence 🔁","bad");
+  csay((d>0?(near?"Presque, un peu trop aigu.":pick(["Trop aigu."])):(near?"Presque, un peu trop grave.":pick(["Trop grave."])))+" On recommence.","bad");
   cpos=0; cdots(); choirLevel(); aura(-300); setTimeout(boing,250); shake(); big(pick(["💀","😭","❌"]));
   $("cdots").classList.remove("shake"); void $("cdots").offsetWidth; $("cdots").classList.add("shake");
 });
 $("choir").addEventListener("keydown", e=>{ const k=e.target.closest(".singer"); if(k&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); k.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); } });
 $("chintBtn").onclick = ()=>{
   const c=$("cclue"); c.hidden=false; c.textContent=CHINTS[Math.min(chintLvl,CHINTS.length-1)]; chintLvl++; aura(-50);
-  $("chintBtn").textContent = chintLvl>=CHINTS.length ? "Plus d'indice" : "Un autre indice (-50 aura)";
+  $("chintBtn").textContent = chintLvl>=CHINTS.length ? "Plus d'indice" : "Un autre indice";
 };
 
 
@@ -1161,7 +1163,7 @@ function rTap(l){
     if(ok){ rLvl=Math.min(TARGET,rLvl+1); rApply(); setTimeout(()=>ding(),120); rJ(pick(["oh… ça bouge","encore !","c'est ça","ça monte…","OUI","continue !"]));
       if(rLvl>=TARGET) rWin(); }
     else { rLvl=Math.max(0,rLvl-2); rApply(); rJ("garde le même tempo…"); }
-  } else if(c.l==="C" && b.l==="C" && a.l==="C"){ rLvl=Math.max(0,rLvl-2); rApply(); rLastP=0; rPeriod=0; rJ(pick(["hmm, pas ce rythme-là","non… cherche encore","trop de petits sons"])); }
+  } else if(c.l==="C" && b.l==="C" && a.l==="C"){ rLvl=Math.max(0,rLvl-2); rApply(); rLastP=0; rPeriod=0; rJ(pick(["Pas ce rythme-là.","Cherche encore."])); }
 }
 // un gros son en trop casse aussi la série
 const _rTap=rTap;
@@ -1175,7 +1177,7 @@ function partyOn(){ const S6=$("s-rhythm"); S6.classList.add("party"); clearInte
 function partyOff(){ clearInterval(flagIv); flagIv=null; $("s-rhythm").classList.remove("party"); document.querySelectorAll(".bflag").forEach(f=>f.remove()); }
 function rWin(){
   rWon=true; clearTimeout(rDecay); S.rhythm=1; save(); aura(10000); big("🔥");
-  rJ("VOCÊ É BRABO ! 🔥");
+  rJ("MUSIQUE RÉVEILLÉE !");
   const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["💃","🔥","🥁","✨","🎉"]));
   if(rAudio){ try{ rAudio.currentTime=61.3; }catch(e){} }   // juste avant le gros drop du morceau
   later(()=>{ $("club").classList.add("party"); partyOn(); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
@@ -1195,7 +1197,7 @@ function rEq(){
 }
 function rStop(){ clearTimeout(rDecay); if(rAudio && rGain && !rAudio.paused){ rGain.gain.setTargetAtTime(0,ac.currentTime,.35); setTimeout(()=>{ if(rAudio && $("s-rhythm").hidden) rAudio.pause(); },1800); } }
 function rReset(){ rStop(); partyOff(); rLvl=0; rTaps=[]; rLastP=0; rPeriod=0; rWon=false; rHintLvl=0; if(rGain) rApply(); else [...$("segs").children].forEach(s=>s.classList.remove("on")); $("club").classList.remove("lit","party"); rJ(" "); $("rClue").hidden=true; $("rHintBtn").textContent="Indice"; }
-$("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RHINTS[Math.min(rHintLvl,RHINTS.length-1)]; rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice (-50 aura)"; };
+$("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RHINTS[Math.min(rHintLvl,RHINTS.length-1)]; rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice"; };
 ["P","C"].forEach(l=>$(l==="P"?"padP":"padC").addEventListener("pointerdown",e=>{ e.preventDefault(); rTap(l); }));
 addEventListener("keydown",e=>{ if($("s-rhythm").hidden || e.repeat) return; const k=e.key.toLowerCase(); if(k==="f"||k==="arrowleft") rTap("P"); else if(k==="j"||k==="arrowright") rTap("C"); });
 
@@ -1253,20 +1255,20 @@ function show(n){
   if((n<=3||n===6) && !gameDone(n)) intro(n);
   if(n!==6 && typeof rStop==="function") rStop();
   $("s-piano").hidden = n!==0; $("s-gifts").hidden = n!==1; $("s-quiz").hidden = n!==2; $("s-chord").hidden = n!==3; $("s-rhythm").hidden = n!==6;
-  if(n===6){ if(S.rhythm){ rJ("VOCÊ É BRABO ! 🔥"); $("club").classList.add("party"); $("dvid").play().catch(()=>{}); partyOn(); } }
+  if(n===6){ if(S.rhythm){ rJ("MUSIQUE RÉVEILLÉE !"); $("club").classList.add("party"); $("dvid").play().catch(()=>{}); partyOn(); } }
   if(n===4){ S.stage=Math.max(S.stage,5); save(); startRewind(); return; }
   if(n===5){ document.body.classList.add("calm"); showFinal(); return; }
-  if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT 🎶"); } }
+  if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT."); } }
   if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(); else $("againBox").hidden=true; }
   if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz(); if(!S.quiz){ if(!$("intro").hidden) $("pcards").classList.add("pre"); else quizReveal(); }
-    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f) f.classList.add("goat"); qsay("FAKER. LE GOAT. INCONTESTABLE 🐐👑"); } }
+    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f) f.classList.add("goat"); qsay("FAKER. ÉVIDEMMENT."); } }
   scrollTo(0,0);
 }
 $("replay").onclick = ()=>$("resetAll").click();
-$("resetAll").onclick = ()=>{ rReset(); $("intro").hidden=true; timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; popping=false; document.querySelectorAll(".popv").forEach(b=>b.remove()); $("modal").hidden=true; $("media").innerHTML=""; S={stage:0,found:0,aura:0}; save(); qDone=false; shyN=0; fakerAsk=0; $("qPop").hidden=true; $("quizWin").hidden=true; qsay("Choisis ton champion 👇"); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); chintLvl=0; $("chordWin").hidden=true; $("cclue").hidden=true; $("chintBtn").textContent="Indice"; csay("Touche un choriste pour le faire chanter 🎤"); $("auraN").textContent="0"; done=false; errors=0; hintLvl=0; reset();
+$("resetAll").onclick = ()=>{ rReset(); $("intro").hidden=true; timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; popping=false; document.querySelectorAll(".popv").forEach(b=>b.remove()); $("modal").hidden=true; $("media").innerHTML=""; S={stage:0,found:0,aura:0}; save(); qDone=false; shyN=0; fakerAsk=0; $("qPop").hidden=true; $("quizWin").hidden=true; qsay("Choisis ton champion."); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); chintLvl=0; $("chordWin").hidden=true; $("cclue").hidden=true; $("chintBtn").textContent="Indice"; csay("Touche un choriste pour le faire chanter."); $("auraN").textContent="0"; done=false; errors=0; hintLvl=0; reset();
   $("dots").classList.remove("win"); $("pianoBtns").hidden=false; $("winBox").hidden=true; $("clue").hidden=true; $("hintBtn").textContent="Indice";
   $("againBox").hidden=true; $("confetti").hidden=true; history.replaceState(null,"",location.pathname); show(0); $("intro").hidden=true; showHome(); };
-const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter 🎤"); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else { if(!S.started && !S.stage){ show(0); $("intro").hidden=true; showHome(); return; } show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); } };
+const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter."); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else { if(!S.started && !S.stage){ show(0); $("intro").hidden=true; showHome(); return; } show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); } };
 addEventListener("hashchange", route); route();
 }
 </script>
