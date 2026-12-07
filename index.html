@@ -448,6 +448,33 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 <div class="wipe" id="wipe" hidden aria-hidden="true"><b></b><b></b><b></b><b></b><div class="wl" id="wl"><div><small id="wlN">JEU 2/5</small><strong id="wlT"></strong><i id="wlI"></i></div></div></div>
 
 <style>
+.home{position:fixed;inset:0;z-index:90;display:grid;place-items:center;text-align:center;overflow:hidden;padding:24px;background:radial-gradient(circle at 50% 45%,#3b2a7a,#1d1830 60%,#0f0b1e)}
+.home .burst{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,230,109,.10) 0 10deg,transparent 10deg 20deg);animation:spinr 30s linear infinite}
+.home .hf{position:absolute;bottom:-80px;animation:hfloat linear infinite;filter:drop-shadow(3px 3px 0 #000);opacity:.85}
+@keyframes hfloat{to{transform:translateY(calc(-100vh - 160px)) rotate(360deg)}}
+.hbox{position:relative;z-index:2}
+.htitle{margin:0;font:clamp(56px,15vw,130px)/.95 Bangers,Impact,sans-serif;letter-spacing:.03em;color:var(--yel);-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000,10px 10px 0 #ff4fa3}
+.htitle .hw{display:inline-block;white-space:nowrap;animation:none}
+.htitle .hw span{display:inline-block;animation:hl 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
+@keyframes hl{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-16px) rotate(-6deg)}50%{transform:translateY(0) rotate(4deg)}}
+.hsub{display:inline-block;margin:22px 0 30px;background:#fff;border:4px solid #000;border-radius:16px;box-shadow:6px 6px 0 #000;padding:8px 18px;font-size:clamp(17px,4.4vw,21px);transform:rotate(-2deg)}
+.hplay{display:block;margin:0 auto;font-size:clamp(34px,9vw,48px)!important;padding:14px 40px!important;border-width:5px!important;animation:hp 1.2s ease-in-out infinite}
+@keyframes hp{50%{transform:scale(1.08) rotate(2deg)}}
+.home.out{animation:hout .6s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes hout{to{transform:scale(1.4);opacity:0}}
+.home .hboxin{animation:hin .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes hin{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+</style>
+<div class="home" id="home" hidden>
+  <div class="burst"></div><span class="hf" style="left:32%;animation-duration:10.6s;animation-delay:-1.6s;font-size:52px">🎁</span><span class="hf" style="left:82%;animation-duration:10.5s;animation-delay:-7.3s;font-size:52px">🎹</span><span class="hf" style="left:35%;animation-duration:10.3s;animation-delay:-2.3s;font-size:52px">🎮</span><span class="hf" style="left:71%;animation-duration:12.0s;animation-delay:-5.7s;font-size:36px">🎶</span><span class="hf" style="left:31%;animation-duration:10.8s;animation-delay:-10.4s;font-size:52px">⏳</span><span class="hf" style="left:3%;animation-duration:11.0s;animation-delay:-0.8s;font-size:28px">🗿</span><span class="hf" style="left:40%;animation-duration:11.7s;animation-delay:-9.9s;font-size:44px">🎉</span><span class="hf" style="left:62%;animation-duration:10.6s;animation-delay:-11.0s;font-size:52px">✨</span><span class="hf" style="left:56%;animation-duration:9.4s;animation-delay:-9.6s;font-size:52px">🎂</span><span class="hf" style="left:19%;animation-duration:12.3s;animation-delay:-1.2s;font-size:36px">🔥</span><span class="hf" style="left:65%;animation-duration:8.3s;animation-delay:-11.6s;font-size:52px">🎈</span><span class="hf" style="left:82%;animation-duration:12.1s;animation-delay:-5.1s;font-size:52px">💀</span><span class="hf" style="left:75%;animation-duration:9.1s;animation-delay:-7.0s;font-size:36px">🎁</span><span class="hf" style="left:45%;animation-duration:11.1s;animation-delay:-11.1s;font-size:44px">🎹</span><span class="hf" style="left:79%;animation-duration:11.0s;animation-delay:-2.0s;font-size:44px">🎮</span><span class="hf" style="left:71%;animation-duration:12.4s;animation-delay:-6.8s;font-size:36px">🎶</span><span class="hf" style="left:83%;animation-duration:12.0s;animation-delay:-6.9s;font-size:44px">⏳</span><span class="hf" style="left:17%;animation-duration:7.4s;animation-delay:-10.2s;font-size:52px">🗿</span><span class="hf" style="left:13%;animation-duration:9.1s;animation-delay:-0.8s;font-size:36px">🎉</span><span class="hf" style="left:4%;animation-duration:8.8s;animation-delay:-9.2s;font-size:28px">✨</span><span class="hf" style="left:7%;animation-duration:10.6s;animation-delay:-9.1s;font-size:52px">🎂</span><span class="hf" style="left:77%;animation-duration:9.0s;animation-delay:-10.6s;font-size:44px">🔥</span><span class="hf" style="left:66%;animation-duration:8.4s;animation-delay:-0.4s;font-size:28px">🎈</span><span class="hf" style="left:11%;animation-duration:7.6s;animation-delay:-6.4s;font-size:36px">💀</span>
+  <div class="hbox"><div class="hboxin">
+    <h1 class="htitle" aria-label="LE GRAND JEU"><span class="hw"><span style="--i:0">L</span><span style="--i:1">E</span></span> <span class="hw"><span style="--i:3">G</span><span style="--i:4">R</span><span style="--i:5">A</span><span style="--i:6">N</span><span style="--i:7">D</span></span> <span class="hw"><span style="--i:9">J</span><span style="--i:10">E</span><span style="--i:11">U</span></span></h1>
+    <div class="hsub">5 épreuves. 1 surprise. 0 excuse.</div>
+    <button class="btn main hplay" id="hPlay">JOUER ▶</button>
+  </div></div>
+</div>
+
+<style>
 .modal{position:fixed;inset:0;z-index:60;background:rgba(42,33,64,.8);display:grid;place-items:center;padding:16px}
 .modal:not([hidden]) .mbox{animation:mpop .45s cubic-bezier(.2,1.3,.4,1)}
 @keyframes mpop{from{transform:scale(.85);opacity:0}}
@@ -496,7 +523,7 @@ const GIFT_NAMES = ["Kévin le paquet","Gros colis 🗿","Mystère 🤫","Sigma 
 /* ====================== */
 
 const $ = id => document.getElementById(id);
-const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v6")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v6",JSON.stringify(v))}catch(e){}}};
+const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v7")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v7",JSON.stringify(v))}catch(e){}}};
 let S = Object.assign({stage:0,found:0,aura:0}, store.get());
 const save = () => store.set(S);
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -1097,6 +1124,15 @@ function go(n){
   }, 420+500+800);
 }
 
+/* ---------- écran d'accueil ---------- */
+function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; }
+$("hPlay").onclick=()=>{
+  ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
+  S.started=1; save(); jingle();
+  const H=$("home"); H.classList.add("out"); setTimeout(()=>{ H.hidden=true; }, 600);
+  setTimeout(()=>go(0), 250);
+};
+
 /* ---------- navigation ---------- */
 function show(n){
   $("intro").hidden = true;
@@ -1115,8 +1151,8 @@ function show(n){
 $("replay").onclick = ()=>$("resetAll").click();
 $("resetAll").onclick = ()=>{ rReset(); $("intro").hidden=true; timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; popping=false; document.querySelectorAll(".popv").forEach(b=>b.remove()); $("modal").hidden=true; $("media").innerHTML=""; S={stage:0,found:0,aura:0}; save(); qDone=false; shyN=0; fakerAsk=0; $("qPop").hidden=true; $("quizWin").hidden=true; qsay("Choisis ton champion 👇"); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); chintLvl=0; $("chordWin").hidden=true; $("cclue").hidden=true; $("chintBtn").textContent="Indice"; csay("Touche un choriste pour le faire chanter 🎤"); $("auraN").textContent="0"; done=false; errors=0; hintLvl=0; reset();
   $("dots").classList.remove("win"); $("pianoBtns").hidden=false; $("winBox").hidden=true; $("clue").hidden=true; $("hintBtn").textContent="Indice";
-  $("againBox").hidden=true; $("confetti").hidden=true; history.replaceState(null,"",location.pathname); show(0); };
-const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter 🎤"); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); };
+  $("againBox").hidden=true; $("confetti").hidden=true; history.replaceState(null,"",location.pathname); show(0); $("intro").hidden=true; showHome(); };
+const route = ()=>{ const h=location.hash.slice(1); if(h==="cadeaux") show(1); else if(h==="piano") show(0); else if(h==="quiz") show(2); else if(h==="accord"){ timers.forEach(clearTimeout); timers=[]; document.body.classList.remove("calm"); ["rewind","rain","final"].forEach(id=>$(id).hidden=true); $("final").classList.remove("on","go"); $("rain").innerHTML=""; S.chord=0; S.stage=4; save(); cDone=false; cpos=0; cdots(); $("cdots").classList.remove("win"); $("choir").className="choir"; $("s-chord").classList.remove("magic","lv1","lv2","lv3","lv4","lv5","lv6"); $("chordWin").hidden=true; csay("Touche un choriste pour le faire chanter 🎤"); show(3); } else if(h==="souvenirs") show(4); else if(h==="fin") show(5); else if(h==="reset"){ $("resetAll").click(); } else if(h==="rythme") show(6); else { if(!S.started && !S.stage){ show(0); $("intro").hidden=true; showHome(); return; } show(S.stage>=6?5:S.stage>=4?3:S.stage>=3?(S.rhythm?3:S.quiz?6:2):Math.min(S.stage,1)); } };
 addEventListener("hashchange", route); route();
 }
 </script>
