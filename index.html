@@ -268,7 +268,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .card-day.on b{animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{50%{text-shadow:0 0 30px rgba(233,200,105,.9)}}
 /* pluie de souvenirs, ambiance pellicule */
-.rain{position:fixed;inset:0;z-index:80;overflow:hidden;background:radial-gradient(ellipse at 30% 10%,#5a3a22,#2a1a10 55%,#0e0805)}
+.rain{position:fixed;inset:0;z-index:80;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#4a3420 0%,#2a1c10 45%,#0b0704 85%)}
 .rain::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 15% 10%,rgba(255,150,60,.35),transparent 35%),radial-gradient(circle at 90% 80%,rgba(255,90,60,.2),transparent 40%);animation:leak 7s ease-in-out infinite alternate;pointer-events:none;z-index:3;mix-blend-mode:screen}
 @keyframes leak{to{transform:translate(4%,3%) scale(1.08);opacity:.6}}
 .rain::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 min(30vw,260px) rgba(0,0,0,.85)}
@@ -277,6 +277,14 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
 .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe2b0;opacity:.5;z-index:2;animation:dust linear infinite}
 @keyframes dust{from{transform:translateY(0)}to{transform:translateY(-110vh) translateX(30px)}}
+.strip{position:absolute;top:0;bottom:0;z-index:2;width:clamp(40px,8vw,70px);background-color:#141009;opacity:.9;
+ background-image:radial-gradient(circle at 50% 50%,#d8c8a0 0 34%,transparent 36%),linear-gradient(90deg,transparent 0 22%,#2b2116 22% 78%,transparent 78%);
+ background-size:100% 34px,100% 100%;background-repeat:repeat-y,no-repeat;animation:film 1.6s linear infinite;box-shadow:0 0 24px #000}
+.strip.l{left:0;background-position:-28% 0,0 0}.strip.r{right:0;background-position:128% 0,0 0}
+.strip.l,.strip.r{mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+@keyframes film{to{background-position-y:34px,0}}
+.beam{position:absolute;left:50%;top:-10%;width:140%;height:120%;translate:-50% 0;z-index:1;pointer-events:none;background:conic-gradient(from 160deg at 50% 0,transparent 0deg,rgba(255,226,170,.16) 14deg,rgba(255,240,200,.22) 20deg,rgba(255,226,170,.16) 26deg,transparent 40deg);animation:beam 2.2s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes beam{50%{opacity:.75}to{opacity:1}}
 .rtitle{position:absolute;z-index:6;left:0;right:0;top:6vh;text-align:center;font:700 clamp(30px,6vw,54px) Caveat,cursive;color:#f6e7c8;text-shadow:0 2px 12px #000;opacity:0;transition:opacity 2s}
 .rtitle.on{opacity:.9}
 .pol{position:absolute;top:0;z-index:1;width:clamp(130px,24vw,230px);background:#f4ecd8;padding:9px 9px 34px;border-radius:2px;box-shadow:0 18px 30px rgba(0,0,0,.6);will-change:transform}
@@ -378,20 +386,25 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .dancer{position:absolute;left:50%;bottom:4%;height:88%;translate:-50% 0;opacity:0;transform:scale(.3);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none;overflow:visible}
 .club.party .dancer{opacity:1;transform:none}
 .club.party .sleep{opacity:0}
-.dancer .body{transform-box:view-box;transform-origin:60px 150px;animation:bounce .465s ease-in-out infinite alternate}
-.dancer .hips{transform-box:view-box;transform-origin:60px 120px;animation:sway .93s ease-in-out infinite alternate}
-.dancer .armL{transform-box:view-box;transform-origin:44px 72px;animation:armL .465s ease-in-out infinite alternate}
-.dancer .armR{transform-box:view-box;transform-origin:76px 72px;animation:armR .465s ease-in-out infinite alternate}
-.dancer .legL{transform-box:view-box;transform-origin:52px 122px;animation:legL .465s ease-in-out infinite alternate}
-.dancer .legR{transform-box:view-box;transform-origin:68px 122px;animation:legR .465s ease-in-out infinite alternate}
-.dancer .head{transform-box:view-box;transform-origin:60px 58px;animation:nod .465s ease-in-out infinite alternate}
-@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@keyframes armL{from{transform:rotate(30deg)}to{transform:rotate(150deg)}}
-@keyframes armR{from{transform:rotate(-150deg)}to{transform:rotate(-30deg)}}
-@keyframes legL{from{transform:rotate(14deg)}to{transform:rotate(-6deg)}}
-@keyframes legR{from{transform:rotate(6deg)}to{transform:rotate(-14deg)}}
-@keyframes nod{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(2px)}}
+.dancer .body{transform-box:view-box;transform-origin:60px 165px;animation:boing .465s ease-in-out infinite}
+.dancer .hips{transform-box:view-box;transform-origin:60px 118px;animation:sway .93s ease-in-out infinite alternate}
+.dancer .armL{transform-box:view-box;transform-origin:44px 74px;animation:mill .93s linear infinite}
+.dancer .armR{transform-box:view-box;transform-origin:76px 74px;animation:mill .93s linear infinite reverse}
+.dancer .legL{transform-box:view-box;transform-origin:52px 122px;animation:kickL .93s ease-in-out infinite}
+.dancer .legR{transform-box:view-box;transform-origin:68px 122px;animation:kickR .93s ease-in-out infinite}
+.dancer .head{transform-box:view-box;transform-origin:60px 62px;animation:bobble .465s ease-in-out infinite alternate}
+.dancer .tongue{transform-box:fill-box;transform-origin:top center;animation:tongue .232s ease-in-out infinite alternate}
+.dancer .shades{animation:shine 1.86s steps(1) infinite}
+.club.party .dancer{animation:flip 3.72s ease-in-out infinite}
+@keyframes boing{0%,100%{transform:translateY(0) scale(1.08,.9)}50%{transform:translateY(-22px) scale(.94,1.08)}}
+@keyframes sway{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes mill{to{transform:rotate(360deg)}}
+@keyframes kickL{0%,100%{transform:rotate(0)}25%{transform:rotate(40deg)}50%{transform:rotate(0)}}
+@keyframes kickR{0%,100%{transform:rotate(0)}50%{transform:rotate(0)}75%{transform:rotate(-40deg)}}
+@keyframes bobble{from{transform:rotate(-18deg) scale(1)}to{transform:rotate(18deg) scale(1.18)}}
+@keyframes tongue{from{transform:scaleY(.6)}to{transform:scaleY(1.25)}}
+@keyframes shine{50%{fill:#ffdf00}}
+@keyframes flip{0%,75%{rotate:y 0deg}100%{rotate:y 360deg}}
 .disco{position:absolute;inset:-60%;pointer-events:none;opacity:0;transition:opacity .5s;background:conic-gradient(rgba(0,156,59,.28),rgba(255,223,0,.28),rgba(0,39,118,.34),rgba(0,156,59,.28));animation:spinr 4s linear infinite}
 .club.party .disco{opacity:1}
 .rjudge{min-height:1.4em;margin:12px auto 0;font:clamp(24px,6vw,32px) Bangers,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:3px 3px 0 #000}
@@ -417,11 +430,13 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
       <g class="armL"><path d="M44 72 L24 92" stroke="#c98b5e" stroke-width="10" stroke-linecap="round"/><circle cx="23" cy="93" r="6" fill="#c98b5e" stroke="#000" stroke-width="2"/></g>
       <g class="armR"><path d="M76 72 L96 92" stroke="#c98b5e" stroke-width="10" stroke-linecap="round"/><circle cx="97" cy="93" r="6" fill="#c98b5e" stroke="#000" stroke-width="2"/></g>
       <path d="M42 66 Q60 60 78 66 L80 116 L40 116Z" fill="#009c3b" stroke="#000" stroke-width="3"/>
-      <path d="M60 78 l10 12 -10 12 -10 -12z" fill="#ffdf00"/><circle cx="60" cy="90" r="4.5" fill="#002776"/>
-      <g class="head"><circle cx="60" cy="44" r="18" fill="#c98b5e" stroke="#000" stroke-width="3"/>
-        <path d="M42 40 Q44 20 60 22 Q78 20 79 40 Q76 30 70 32 Q66 26 60 30 Q54 26 50 32 Q44 30 42 40Z" fill="#1a120c" stroke="#000" stroke-width="2"/>
-        <rect x="46" y="38" width="12" height="7" rx="2" fill="#111"/><rect x="62" y="38" width="12" height="7" rx="2" fill="#111"/><path d="M58 41 h4" stroke="#111" stroke-width="2"/>
-        <path d="M52 51 Q60 58 68 51" fill="#fff" stroke="#000" stroke-width="2"/></g>
+      <path d="M60 78 l10 12 -10 12 -10 -12z" fill="#ffdf00"/><circle cx="60" cy="90" r="4.5" fill="#002776"/><path d="M46 66 Q60 84 74 66" fill="none" stroke="#ffd34d" stroke-width="3.5" stroke-dasharray="3 2"/><circle cx="60" cy="80" r="4" fill="#ffd34d" stroke="#8a6a10" stroke-width="1"/>
+      <g class="head"><circle cx="60" cy="40" r="23" fill="#c98b5e" stroke="#000" stroke-width="3"/>
+        <path d="M37 36 Q38 12 60 13 Q84 12 84 36 Q80 24 72 27 Q67 19 60 24 Q53 19 48 27 Q40 24 37 36Z" fill="#1a120c" stroke="#000" stroke-width="2"/>
+        <g class="shades" fill="#111"><rect x="41" y="34" width="16" height="9" rx="3"/><rect x="63" y="34" width="16" height="9" rx="3"/></g><path d="M57 37 h6" stroke="#111" stroke-width="2.5"/>
+        <ellipse cx="60" cy="53" rx="9" ry="7" fill="#5a1020" stroke="#000" stroke-width="2"/>
+        <path class="tongue" d="M55 54 h10 v7 a5 5 0 0 1 -10 0z" fill="#ff6b8a" stroke="#000" stroke-width="1.5"/>
+        <circle cx="38" cy="48" r="3.5" fill="#ff7aa8" opacity=".6"/><circle cx="82" cy="48" r="3.5" fill="#ff7aa8" opacity=".6"/></g>
     </g></svg><div class="sleep">💤 la musique dort…</div></div>
   <p class="rjudge" id="rJudge" aria-live="polite">&nbsp;</p>
   <div class="rpads">
@@ -933,17 +948,15 @@ function polaroid(src,i){
 }
 function startRain(){
   const R=$("rain"); R.hidden=false;
-  R.innerHTML='<div class="grain"></div><div class="rtitle" id="rtitle">une année de souvenirs</div>'
+  R.innerHTML='<div class="grain"></div><div class="beam"></div><div class="strip l"></div><div class="strip r"></div>'
     + Array.from({length:28},()=>`<span class="dust" style="left:${Math.random()*100}%;top:${100+Math.random()*20}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s"></span>`).join("");
-  requestAnimationFrame(()=>$("rtitle").classList.add("on"));
-  later(()=>$("rtitle").classList.remove("on"), 4500);
   const list = PHOTOS.length ? PHOTOS : Array.from({length:14},()=>null);
   const gap = Math.max(520, Math.min(800, 10500/list.length));
   const music = lullaby();
   list.forEach((src,i)=>later(()=>{
     const d=polaroid(src,i); R.appendChild(d);
     const W=innerWidth, H=innerHeight, w=d.offsetWidth||180;
-    const x=Math.max(0,Math.min(W-w, (i%2?.55:.05)*W + Math.random()*(W*.4))), r0=Math.random()*30-15, r1=r0+(Math.random()*20-10), dur=6000+Math.random()*1500;
+    const sw=Math.min(70,Math.max(40,W*.08))+6, x=Math.max(sw,Math.min(W-w-sw, (i%2?.5:.1)*W + Math.random()*(W*.4))), r0=Math.random()*30-15, r1=r0+(Math.random()*20-10), dur=6000+Math.random()*1500;
     d.style.left=x+"px";
     const a=d.animate([{transform:`translateY(${-w*1.6}px) rotate(${r0}deg)`,opacity:.0},{opacity:1,offset:.08},{transform:`translateY(${H*.42}px) translateX(${Math.random()*50-25}px) rotate(${(r0+r1)/2}deg)`,offset:.5},{transform:`translateY(${H+60}px) rotate(${r1}deg)`,opacity:.9}],{duration:dur,easing:"linear"});
     a.onfinish=()=>d.remove();
