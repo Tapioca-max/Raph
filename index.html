@@ -735,6 +735,13 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
  .stage > .row{margin-top:6px!important}
  .stage .btn{padding:9px 16px!important}
  .stage .clue{margin-top:6px!important;padding:6px 12px!important;font-size:15px!important}
+ .stage > *{flex-shrink:0}
+ .stage .win-box h2{margin:2px 0!important;font-size:18px!important}
+ .stage .win-box .card{margin:4px auto 0!important;padding:6px 12px!important}
+ #s-quiz:has(#quizWin:not([hidden])) .avatar{height:min(11dvh,140px)!important}
+ #s-quiz:has(#quizWin:not([hidden])) .ptag{font-size:13px!important}
+ #s-quiz #qsay{margin-top:6px!important;font-size:16px!important}
+ .pol{width:clamp(110px,36vw,180px)!important}
  /* cadeaux */
  #s-gifts .score{margin:6px 0 4px!important}
  #s-gifts .slot{width:44px!important;height:44px!important}
@@ -1266,10 +1273,14 @@ function startRain(){
   const music = lullaby();
   list.forEach((src,i)=>later(()=>{
     const d=polaroid(src,i); R.appendChild(d);
-    const W=innerWidth, H=innerHeight, w=d.offsetWidth||180;
-    const sw=8, x=Math.max(sw,Math.min(W-w-sw, (i%2?.5:.1)*W + Math.random()*(W*.4))), r0=Math.random()*30-15, r1=r0+(Math.random()*20-10), dur=6000+Math.random()*1500;
-    d.style.left=x+"px";
-    const a=d.animate([{transform:`translateY(${-w*1.6}px) rotate(${r0}deg)`,opacity:.0},{opacity:1,offset:.08},{transform:`translateY(${H*.42}px) translateX(${Math.random()*50-25}px) rotate(${(r0+r1)/2}deg)`,offset:.5},{transform:`translateY(${H+60}px) rotate(${r1}deg)`,opacity:.9}],{duration:dur,easing:"linear"});
+    const W=innerWidth, H=innerHeight, w=d.offsetWidth||180, sw=8;
+    let x; for(let k=0;k<6;k++){ x=sw+Math.random()*Math.max(0,W-w-2*sw); if(Math.abs(x-(startRain.lx??-999))>w*.7) break; } startRain.lx=x;
+    const sc=.82+Math.random()*.3, r0=Math.random()*30-15, rs=6+Math.random()*10, A=(W<600?18:30)+Math.random()*(W<600?22:40),
+          fq=.6+Math.random()*.9, ph=Math.random()*Math.PI*2, dur=(W<600?5200:6000)+Math.random()*2600, y0=-w*1.7, y1=H+60;
+    d.style.left=x+"px"; d.style.zIndex=Math.round(sc*10);
+    const fr=[]; for(let k=0;k<=10;k++){ const o=k/10, sn=Math.sin(o*Math.PI*2*fq+ph);
+      fr.push({offset:o, transform:`translate(${sn*A}px,${y0+o*(y1-y0)}px) rotate(${r0+sn*rs}deg) scale(${sc})`, opacity:k===0?0:(k===10?.9:1)}); }
+    const a=d.animate(fr,{duration:dur,easing:"linear"});
     a.onfinish=()=>d.remove();
   }, 1200+i*gap));
   const total = Math.max(1200+list.length*gap + 3200, music*1000 + 600);
