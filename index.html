@@ -446,8 +446,8 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
     <video class="dvid" id="dvid" src="img/danse.mp4" muted loop playsinline preload="auto"></video><div class="sleep">💤 la musique dort…</div></div>
   <p class="rjudge" id="rJudge" aria-live="polite">&nbsp;</p>
   <div class="rpads">
-    <button class="pad p" id="padP"><b>🥁</b>GROS SON<small>touche F</small></button>
-    <button class="pad c" id="padC"><b>✨</b>PETIT SON<small>touche J</small></button>
+    <button class="pad p" id="padP"><b>🥁</b>TAMBOUR<small>touche F</small></button>
+    <button class="pad c" id="padC"><b>👏</b>CLAP<small>touche J</small></button>
   </div>
   <div class="row"><button class="btn" id="rHintBtn">Indice</button></div>
   <p class="clue" id="rClue" hidden></p>
@@ -1056,7 +1056,7 @@ function showFinal(){
 $("again").onclick = ()=>$("resetAll").click();
 /* ---------- baile funk : trouver le rythme « poom, cha-cha » ---------- */
 const TARGET=8;                     // cycles réussis d'affilée pour lancer la musique
-const RHINTS=["Il y a un gros son et deux petits.","Le rythme, c'est ton surnom."];
+const RHINTS=["Un coup de tambour… puis deux claps.","Le rythme, c'est ton surnom."];
 let rLvl=0, rTaps=[], rLastP=0, rPeriod=0, rDecay=null, rWon=false, rHintLvl=0;
 let rAudio=null, rGain=null, rLP=null, rAn=null, rEqRaf=null;
 $("segs").innerHTML=Array.from({length:TARGET},()=>"<i></i>").join("");
@@ -1082,8 +1082,10 @@ function rJ(t){ $("rJudge").textContent=t; }
 function rTap(l){
   const pad=$(l==="P"?"padP":"padC"); pad.classList.add("down"); setTimeout(()=>pad.classList.remove("down"),90);
   rSetup(); const t=ac.currentTime;
-  if(l==="P"){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(48,t+.25); g.gain.setValueAtTime(.7,t); g.gain.exponentialRampToValueAtTime(.001,t+.35); o.connect(g).connect(master); o.start(t); o.stop(t+.4); }
-  else { const s=ac.createBufferSource(); s.buffer=noiseBuf; const f=ac.createBiquadFilter(); f.type="highpass"; f.frequency.value=6000; const g=ac.createGain(); g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.09); s.connect(f).connect(g).connect(master); s.start(t,Math.random()*.5); s.stop(t+.1); }
+  if(l==="P"){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(55,t+.18); g.gain.setValueAtTime(.8,t); g.gain.exponentialRampToValueAtTime(.001,t+.32); o.connect(g).connect(master); o.start(t); o.stop(t+.4); }
+  else { [0,.012,.024].forEach((d,i)=>{ const s=ac.createBufferSource(); s.buffer=noiseBuf; const f=ac.createBiquadFilter(); f.type="bandpass"; f.frequency.value=1200; f.Q.value=.9;
+      const g=ac.createGain(), tt=t+d; g.gain.setValueAtTime(.0001,tt); g.gain.linearRampToValueAtTime(i===2?.6:.35,tt+.002); g.gain.exponentialRampToValueAtTime(.001,tt+(i===2?.16:.02));
+      s.connect(f).connect(g).connect(master); s.start(tt,Math.random()*.5); s.stop(tt+.2); }); }
   if(rWon) return;
   if(rAudio.paused){ rAudio.play().catch(()=>{}); rEq(); }
   rTaps.push({l,t}); if(rTaps.length>6) rTaps.shift();
