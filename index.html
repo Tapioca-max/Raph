@@ -212,6 +212,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   <h1>QUI EST LE MEILLEUR MIDLANER ?</h1>
   <div class="card"><p class="lead">Qui est le meilleur midlaner ? Une seule bonne réponse.</p></div>
   <div class="pcards" id="pcards"></div>
+  <div class="qnav" id="qnav"><button class="qarr" id="qPrev" aria-label="Portrait précédent">&lsaquo;</button><span class="qdots" id="qdots"></span><button class="qarr" id="qNext" aria-label="Portrait suivant">&rsaquo;</button></div>
   <p class="say" id="qsay" aria-live="polite">Choisis ton champion.</p>
   <div class="win-box" id="quizWin" hidden>
     <h2>LE GOAT</h2>
@@ -784,6 +785,25 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
 
 /* badge PRIME 2017 plus discret sur mobile */
 @media (max-width:600px){ .badge{font-size:6px!important;padding:3px 4px!important;top:6px!important;right:-6px!important;border-width:1px!important} }
+/* quiz mobile : portraits en carrousel à swiper */
+.qnav{display:none}
+@media (max-width:600px){
+ #s-quiz .pcards{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:18px!important;width:100vw!important;max-width:none!important;margin:4px -8px 0!important;padding:14px 18vw 10px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
+ #s-quiz .pcards{position:relative;padding-bottom:22px!important}
+ #s-quiz .pcards::-webkit-scrollbar{display:none}
+ #s-quiz:has(#quizWin:not([hidden])) .avatar{height:min(32dvh,300px)!important}
+ #s-quiz .pcard{flex:0 0 64vw;scroll-snap-align:center;scroll-snap-stop:always;align-self:center!important}
+ #s-quiz .pcard:hover{transform:rotate(var(--r))}
+ #s-quiz .avatar{height:min(40dvh,360px)!important}
+ #s-quiz .plaque{font-size:15px!important}
+ #s-quiz .ptag{font-size:16px!important;padding:4px 8px!important;max-width:64vw}
+ #s-quiz .badge{font-size:7px!important}
+ .qnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+ .qarr{background:none;border:0;color:var(--cyan);font:700 34px/1 monospace;padding:0 10px;cursor:pointer}
+ .qarr:disabled{opacity:.25}
+ .qdots{display:flex;gap:8px}.qdots i{width:10px;height:10px;background:#fff3;border:2px solid #fff6}
+ .qdots i.on{background:var(--yel);border-color:var(--yel)}
+}
 </style>
 <script>
 {
@@ -1099,7 +1119,18 @@ function renderQuiz(){
         <span class="avatar" style="--c:${p.c}">${av}</span><span class="blush"><i></i><i></i></span></span>
       <span class="plaque">${p.name}</span><span class="ptag">${p.tag}</span></button>`; }).join("");
   $("pcards").querySelectorAll("img[data-l]").forEach(im=>im.addEventListener("error",()=>{ im.parentNode.textContent=im.dataset.l; }));
+  $("pcards").scrollLeft=0; setTimeout(qNav,0);
 }
+
+// carrousel mobile des portraits
+function qIdx(){ const g=$("pcards"), cs=[...g.children]; if(!cs.length) return 0; const mid=g.scrollLeft+g.clientWidth/2;
+  let best=0,d=1e9; cs.forEach((c,i)=>{ const x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(x<d){d=x;best=i;} }); return best; }
+function qNav(){ const n=$("pcards").children.length, k=qIdx();
+  $("qdots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===k?"on":""}"></i>`).join(""); $("qPrev").disabled=k<=0; $("qNext").disabled=k>=n-1; }
+function qGo(i){ const g=$("pcards"), c=g.children[i]; if(c) g.scrollTo({left:c.offsetLeft+c.offsetWidth/2-g.clientWidth/2}); }
+$("pcards").addEventListener("scroll",()=>requestAnimationFrame(qNav),{passive:true});
+$("qPrev").onclick=()=>qGo(qIdx()-1); $("qNext").onclick=()=>qGo(qIdx()+1);
+addEventListener("resize",qNav);
 function qsay(t,cls){ const s=$("qsay"); s.textContent=t; s.className="say"+(cls?" "+cls:""); }
 $("pcards").addEventListener("click", e=>{
   const c=e.target.closest(".pcard"); if(!c || qDone) return;
@@ -1114,7 +1145,7 @@ $("pcards").addEventListener("click", e=>{
     return;
   }
   if(id==="faker"){
-    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); aura(10000); jingle(); big("🐐","goat");
+    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); qGo([...$("pcards").children].indexOf(c)); aura(10000); jingle(); big("🐐","goat");
     for(let i=0;i<8;i++) pop(cx,cy,pick(["🐐","👑","🔥","✨"]));
     qsay("FAKER. LE GOAT. INCONTESTABLE.");
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
@@ -1335,7 +1366,7 @@ function rSetup(){
 }
 function rApply(){
   const k=rLvl/TARGET, t=ac.currentTime;
-  rGain.gain.setTargetAtTime(rLvl? .12+.88*k : 0, t, .25);
+  rGain.gain.setTargetAtTime(rLvl? (.12+.88*k)*.65 : 0, t, .25);
   rLP.frequency.setTargetAtTime(rLvl>=TARGET?20000:250*Math.pow(60,k), t, .3);
   [...$("segs").children].forEach((s,i)=>s.classList.toggle("on",i<rLvl));
   $("rLvl").textContent = rLvl>=TARGET ? "RÉVEILLÉE !" : rLvl===0 ? "ENDORMIE" : rLvl<4 ? "ÇA BOUGE…" : rLvl<7 ? "ÇA MONTE !" : "PRESQUE…";
@@ -1454,8 +1485,9 @@ let chip=null;
 function chipTone(m,type,t,d,out,v){ const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=440*2**((m-69)/12);
   g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.005); g.gain.setValueAtTime(v*.7,t+d*.6); g.gain.exponentialRampToValueAtTime(.0001,t+d);
   o.connect(g).connect(out); o.start(t); o.stop(t+d+.02); }
+var homeLeft=false;
 function chipStart(){
-  if(chip) return; ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
+  if(chip || homeLeft) return; ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
   const out=ac.createGain(); out.gain.value=.5; out.connect(master);
   const e=60/CHIP.bpm/2; let i=0; const t0=ac.currentTime+.08;
   const iv=setInterval(()=>{ while(t0+i*e < ac.currentTime+.25){ const t=t0+i*e, s=i%64, bar=s>>3, k=s&7;
@@ -1470,10 +1502,10 @@ function chipStart(){
 }
 function chipStop(){ if(!chip) return; clearInterval(chip.iv); chip.out.gain.setTargetAtTime(0,ac.currentTime,.12); const o=chip.out; setTimeout(()=>o.disconnect(),800); chip=null; $("hMus").setAttribute("aria-pressed","false"); }
 $("hMus").onclick=e=>{ e.stopPropagation(); chip ? chipStop() : chipStart(); };
-$("home").addEventListener("pointerdown",e=>{ if(e.target.closest("#hPlay,#hMus")) return; if(ac && ac.resume) ac.resume(); chipStart(); });
+$("home").addEventListener("pointerdown",e=>{ if(homeLeft || e.target.closest("#hPlay,#hMus")) return; if(ac && ac.resume) ac.resume(); chipStart(); });
 
 /* ---------- écran d'accueil ---------- */
-function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=false; $("boot").hidden=false; $("boot").classList.remove("go"); }
+function showHome(){ homeLeft=false; const H=$("home"); H.classList.remove("out"); H.hidden=false; $("boot").hidden=false; $("boot").classList.remove("go"); }
 function bootGo(){ const B=$("boot"); if(B.hidden || B.classList.contains("go")) return;
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus(); chipStart(); try{ ding(true); }catch(e){}
   B.hidden=true; }   // coupe franche vers l'accueil
@@ -1481,7 +1513,7 @@ $("boot").addEventListener("pointerdown",bootGo);
 $("boot").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); bootGo(); } });
 $("hPlay").onclick=()=>{
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
-  S.started=1; save(); chipStop(); whoosh();
+  homeLeft=true; S.started=1; save(); chipStop(); whoosh();
   const H=$("home"); go(0); setTimeout(()=>{ H.hidden=true; }, 1100);   // l'accueil reste dessous tant que les bandes ne couvrent pas l'écran
 };
 
@@ -1506,6 +1538,7 @@ go = goPixel;
 
 /* ---------- navigation ---------- */
 function show(n){
+  if($("home").hidden!==false && typeof chipStop==="function"){ try{ chipStop(); }catch(e){} }
   $("intro").hidden = true;
   if((n<=3||n===6) && !gameDone(n)) intro(n);
   if(n!==6 && typeof rStop==="function") rStop();
@@ -1516,7 +1549,7 @@ function show(n){
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT."); } }
   if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(!S.quiz); else $("againBox").hidden=true; }
   if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz(); if(!S.quiz){ if(!$("intro").hidden) $("pcards").classList.add("pre"); else quizReveal(); }
-    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f) f.classList.add("goat"); qsay("FAKER. LE GOAT. INCONTESTABLE."); } }
+    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f){ f.classList.add("goat"); setTimeout(()=>{ $("pcards").style.scrollBehavior="auto"; qGo([...$("pcards").children].indexOf(f)); $("pcards").style.scrollBehavior=""; },50); } qsay("FAKER. LE GOAT. INCONTESTABLE."); } }
   scrollTo(0,0);
 }
 $("replay").onclick = ()=>$("resetAll").click();
