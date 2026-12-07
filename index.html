@@ -256,9 +256,8 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   </div>
   <p class="clue" id="cclue" hidden></p>
   <div class="win-box" id="chordWin" hidden>
-    <h2>LA CHORALE TE REMERCIE 🙏</h2>
-    <div class="card"><p class="lead">Le temps s'est arrêté pour t'écouter.</p></div>
-    <div class="card" style="transform:rotate(-3deg)"><p class="lead">…attends. Le temps recule ⏪</p></div>
+    <h2>LA CHORALE TE REMERCIE</h2>
+    <div class="card"><p class="lead">…attends. Le temps recule ⏪</p></div>
   </div>
 </section>
 
@@ -774,6 +773,11 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
  body::after{content:"📱 Tourne ton téléphone en mode portrait";position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0b0b1e;color:#fff;font:400 26px/1.3 VT323,monospace}
  body{overflow:hidden!important}
 }
+/* réussite : seulement le titre + une phrase */
+.stage:has(.win-box:not([hidden])) .say,.stage:has(.win-box:not([hidden])) .clue,.stage:has(.win-box:not([hidden])) .row{display:none!important}
+.stage .win-box .card{background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:0!important;margin-top:10px!important}
+.win-box .card .lead{color:#fff!important}
+
 </style>
 <script>
 {
