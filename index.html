@@ -322,6 +322,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 .final .bgph{position:absolute;inset:0;z-index:1;background:url(img/photos/10.jpg) 46% 47%/cover no-repeat;transform-origin:46% 47%;filter:grayscale(.55) sepia(.35) brightness(.38) contrast(1.05);opacity:0;transition:opacity 3.5s .4s}
 .final.go .bgph{opacity:1;animation:kb 24s linear forwards}
 .final .bgph.blur{display:none}
+.done .gift,.done .slot{pointer-events:none;cursor:default}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
 .scratch{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18);z-index:2;animation:scr 3.5s steps(6) infinite}
 @keyframes scr{0%{left:22%}20%{left:64%;opacity:0}40%{left:31%;opacity:1}60%{left:78%}80%{left:12%;opacity:0}100%{left:50%}}
@@ -861,6 +862,7 @@ function giftSVG(c){
 }
 function renderGifts(){
   $("grid").innerHTML = order.map((o,i)=>`<button class="gift ${o<S.found?"open":""}" style="--d:${i}" data-o="${o}">${giftSVG(o)}</button>`).join("");
+  $("grid").classList.toggle("done",S.found>=N); $("score").classList.toggle("done",S.found>=N);
   $("score").innerHTML = CLIPS.map((_,i)=>`<button class="slot ${i<S.found?"full":""}" data-o="${i}" ${i<S.found?`style="background:${COLORS[i%COLORS.length][0]}"`:"disabled"} aria-label="Partie ${i+1}">${i+1}</button>`).join("");
 }
 let current = null, origin = null, closing = false;
@@ -924,9 +926,9 @@ function judge(o){
     document.querySelectorAll(".gift").forEach(x=>{ x.classList.add("wiggle"); setTimeout(()=>x.classList.remove("wiggle"),650); });
   }
 }
-$("grid").addEventListener("click", e=>{ const g=e.target.closest(".gift"); if(!g) return;
+$("grid").addEventListener("click", e=>{ const g=e.target.closest(".gift"); if(!g || S.found>=N) return;
   const o=+g.dataset.o; if(popping) return; g.classList.add("open"); const v=prep(o); if(!finalV) finalV=prep(-1); setTimeout(()=>popGift(o,g,v), 160); });
-$("score").addEventListener("click", e=>{ const s=e.target.closest(".slot.full"); if(s && !popping) popGift(+s.dataset.o, s, prep(+s.dataset.o)); });
+$("score").addEventListener("click", e=>{ const s=e.target.closest(".slot.full"); if(s && !popping && S.found<N) popGift(+s.dataset.o, s, prep(+s.dataset.o)); });
 // petite vidéo qui jaillit du haut du paquet, se joue et y retourne
 let popping=false, finalV=null;
 async function popGift(o, el, v){
