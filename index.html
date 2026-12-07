@@ -405,6 +405,7 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 @keyframes strobe{0%{opacity:.22;background:#009c3b}25%{opacity:0}50%{opacity:.2;background:#ffdf00}75%{opacity:.16;background:#002776}}
 .bflag{position:absolute;z-index:-1;pointer-events:none;font-size:var(--s);animation:bfly var(--d) linear forwards}
 .bflag span{display:inline-block;animation:wave .5s ease-in-out infinite alternate}
+.bflag img{display:block;width:calc(var(--s)*1.4);height:auto;border-radius:3px;box-shadow:2px 2px 0 rgba(0,0,0,.5)}
 @keyframes bfly{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 140px)) translateX(var(--dx))}}
 @keyframes wave{from{transform:rotate(-14deg) scaleX(1)}to{transform:rotate(14deg) scaleX(.85)}}
 .disco-ball{position:absolute;left:50%;top:-90px;z-index:-1;width:80px;height:80px;translate:-50% 0;border-radius:50%;pointer-events:none;
@@ -541,7 +542,7 @@ const GIFT_NAMES = ["Kévin le paquet","Gros colis 🗿","Mystère 🤫","Sigma 
 /* ====================== */
 
 const $ = id => document.getElementById(id);
-const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v7")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v7",JSON.stringify(v))}catch(e){}}};
+const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v8")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v8",JSON.stringify(v))}catch(e){}}};
 let S = Object.assign({stage:0,found:0,aura:0}, store.get());
 const save = () => store.set(S);
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -1080,16 +1081,16 @@ function rFade(){ if(rWon) return; if(rLvl>0){ rLvl--; rApply(); rJ(rLvl?"ne t'a
 let flagIv=null;
 function partyOn(){ const S6=$("s-rhythm"); S6.classList.add("party"); clearInterval(flagIv);
   flagIv=setInterval(()=>{ if(S6.hidden){ partyOff(); return; } const f=document.createElement("div"); f.className="bflag";
-    f.innerHTML="<span>🇧🇷</span>"; f.style.cssText=`left:${Math.random()*92}%;bottom:-70px;--s:${28+Math.random()*34}px;--d:${3+Math.random()*2.5}s;--dx:${Math.random()*80-40}px`;
+    f.innerHTML='<span><img src="img/bresil.png" alt=""></span>'; f.style.cssText=`left:${Math.random()*92}%;bottom:-70px;--s:${28+Math.random()*34}px;--d:${3+Math.random()*2.5}s;--dx:${Math.random()*80-40}px`;
     S6.appendChild(f); setTimeout(()=>f.remove(),6000); }, 220); }
 function partyOff(){ clearInterval(flagIv); flagIv=null; $("s-rhythm").classList.remove("party"); document.querySelectorAll(".bflag").forEach(f=>f.remove()); }
 function rWin(){
-  rWon=true; clearTimeout(rDecay); S.rhythm=1; save(); aura(10000); big("🇧🇷");
+  rWon=true; clearTimeout(rDecay); S.rhythm=1; save(); aura(10000); big("🔥");
   rJ("VOCÊ É BRABO ! 🔥");
-  const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["🇧🇷","💃","🔥","🥁","✨"]));
+  const r=$("club").getBoundingClientRect(); for(let i=0;i<10;i++) pop(r.left+Math.random()*r.width, r.top+r.height/2, pick(["💃","🔥","🥁","✨","🎉"]));
   if(rAudio){ try{ rAudio.currentTime=61.3; }catch(e){} }   // juste avant le gros drop du morceau
   later(()=>{ $("club").classList.add("party"); partyOn(); const v=$("dvid"); v.currentTime=0; v.play().catch(()=>{}); }, 1300);
-  later(()=>{ go(3); }, 1300+6500);
+  later(()=>{ rStop(); go(3); }, 1300+6500);
 }
 function rEq(){
   const cv=$("eq"), x=cv.getContext("2d"), data=new Uint8Array(rAn.frequencyBinCount);
@@ -1103,7 +1104,7 @@ function rEq(){
     rEqRaf=requestAnimationFrame(draw); };
   if(!rEqRaf) draw();
 }
-function rStop(){ clearTimeout(rDecay); if(rAudio && rGain && !rAudio.paused){ rGain.gain.setTargetAtTime(0,ac.currentTime,1.4); setTimeout(()=>{ if(rAudio && $("s-rhythm").hidden) rAudio.pause(); },7000); } }
+function rStop(){ clearTimeout(rDecay); if(rAudio && rGain && !rAudio.paused){ rGain.gain.setTargetAtTime(0,ac.currentTime,.35); setTimeout(()=>{ if(rAudio && $("s-rhythm").hidden) rAudio.pause(); },1800); } }
 function rReset(){ rStop(); partyOff(); rLvl=0; rTaps=[]; rLastP=0; rPeriod=0; rWon=false; rHintLvl=0; if(rGain) rApply(); else [...$("segs").children].forEach(s=>s.classList.remove("on")); $("club").classList.remove("lit","party"); rJ(" "); $("rClue").hidden=true; $("rHintBtn").textContent="Indice"; }
 $("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RHINTS[Math.min(rHintLvl,RHINTS.length-1)]; rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice (-50 aura)"; };
 ["P","C"].forEach(l=>$(l==="P"?"padP":"padC").addEventListener("pointerdown",e=>{ e.preventDefault(); rTap(l); }));
