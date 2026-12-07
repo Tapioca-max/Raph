@@ -1154,8 +1154,7 @@ function showHome(){ const H=$("home"); H.classList.remove("out"); H.hidden=fals
 $("hPlay").onclick=()=>{
   ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); bus();
   S.started=1; save(); whoosh();
-  const H=$("home"); H.classList.add("out"); setTimeout(()=>{ H.hidden=true; }, 600);
-  setTimeout(()=>go(0), 250);
+  const H=$("home"); go(0); setTimeout(()=>{ H.hidden=true; }, 1100);   // l'accueil reste dessous tant que les bandes ne couvrent pas l'écran
 };
 
 /* ---------- navigation ---------- */
