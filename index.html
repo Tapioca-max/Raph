@@ -792,6 +792,8 @@ h1,h2{color:var(--yel)!important;-webkit-text-stroke:0!important;text-shadow:3px
  #s-quiz .pcards{position:relative;padding-bottom:22px!important}
  #s-quiz .pcards::-webkit-scrollbar{display:none}
  #s-quiz:has(#quizWin:not([hidden])) .avatar{height:min(32dvh,300px)!important}
+ #s-quiz .pcards.locked{overflow-x:hidden!important;touch-action:none}
+ #s-quiz:has(.pcards.locked) .qnav{visibility:hidden}
  #s-quiz .pcard{flex:0 0 64vw;scroll-snap-align:center;scroll-snap-stop:always;align-self:center!important}
  #s-quiz .pcard:hover{transform:rotate(var(--r))}
  #s-quiz .avatar{height:min(40dvh,360px)!important}
@@ -1111,7 +1113,7 @@ const PLAYERS = [
 const SHY = ["a-rrête.... c'est trop pas vrai..."];
 let shyN = 0, qDone = false, fakerAsk = 0;
 const qorder = PLAYERS.map((_,i)=>i).sort(()=>Math.random()-.5);
-function renderQuiz(){
+function renderQuiz(){ $("pcards").classList.remove("locked");
   $("pcards").innerHTML = qorder.map((i,k)=>{ const p=PLAYERS[i];
     const av = (p.img ? `<img src="${p.img}" alt="${p.name}" data-l="${p.name[0]}">` : p.name[0]) + (p.id==="sacha" ? '<span class="blush2"><i style="left:57%;top:62%"></i></span>' : "");
     return `<button class="pcard" data-id="${p.id}" style="--r:${[-1.5,1,-.8,1.6][k%4]}deg;--k:${k}">
@@ -1145,7 +1147,7 @@ $("pcards").addEventListener("click", e=>{
     return;
   }
   if(id==="faker"){
-    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); qGo([...$("pcards").children].indexOf(c)); aura(10000); jingle(); big("🐐","goat");
+    $("qPop").hidden=true; qDone=true; S.quiz=1; save(); c.classList.add("goat"); qGo([...$("pcards").children].indexOf(c)); setTimeout(()=>$("pcards").classList.add("locked"),700); aura(10000); jingle(); big("🐐","goat");
     for(let i=0;i<8;i++) pop(cx,cy,pick(["🐐","👑","🔥","✨"]));
     qsay("FAKER. LE GOAT. INCONTESTABLE.");
     setTimeout(()=>{ $("quizWin").hidden=false; $("quizWin").scrollIntoView({behavior:"smooth",block:"center"}); }, 1600);
@@ -1549,7 +1551,7 @@ function show(n){
   if(n===3){ S.stage=Math.max(S.stage,4); save(); if(S.chord){ cDone=true; cpos=MOTIF.length; cdots(); $("cdots").classList.add("win"); $("chordWin").hidden=false; csay("LA CHORALE SE SOUVIENT."); } }
   if(n===1){ S.stage=Math.max(S.stage,1); save(); renderGifts(); if(S.found>=N) finale(!S.quiz); else $("againBox").hidden=true; }
   if(n===2){ S.stage=Math.max(S.stage,3); save(); renderQuiz(); if(!S.quiz){ if(!$("intro").hidden) $("pcards").classList.add("pre"); else quizReveal(); }
-    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f){ f.classList.add("goat"); setTimeout(()=>{ $("pcards").style.scrollBehavior="auto"; qGo([...$("pcards").children].indexOf(f)); $("pcards").style.scrollBehavior=""; },50); } qsay("FAKER. LE GOAT. INCONTESTABLE."); } }
+    if(S.quiz){ qDone=true; $("quizWin").hidden=false; const f=document.querySelector('.pcard[data-id="faker"]'); if(f){ f.classList.add("goat"); setTimeout(()=>{ $("pcards").style.scrollBehavior="auto"; qGo([...$("pcards").children].indexOf(f)); $("pcards").style.scrollBehavior=""; $("pcards").classList.add("locked"); },50); } qsay("FAKER. LE GOAT. INCONTESTABLE."); } }
   scrollTo(0,0);
 }
 $("replay").onclick = ()=>$("resetAll").click();
