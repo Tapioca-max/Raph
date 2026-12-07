@@ -388,6 +388,10 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   <div class="ibox"><div class="ico" id="qpI">🤨</div><h2 id="qpT">T'ES SÛR ?</h2><p id="qpX"></p>
   <div class="row" style="margin-top:0"><button class="btn main" id="qYes">OUI, SÛR</button><button class="btn" id="qNo">EUH… ATTENDS</button></div></div>
 </div>
+<div class="intro" id="hPop" hidden role="dialog" aria-modal="true" aria-labelledby="hpT">
+  <div class="ibox"><span class="num" id="hpN">INDICE</span><h2 id="hpT">INDICE</h2><p id="hpX"></p>
+  <button class="btn main" id="hpOk">FERMER</button></div>
+</div>
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="iTitle">
   <div class="ibox"><span class="num" id="iNum">JEU 1/4</span><div class="ico" id="iIco">🎹</div><h2 id="iTitle"></h2><p id="iText"></p>
   <button class="btn main" id="iOk">OK</button></div>
@@ -907,9 +911,15 @@ keysEl.addEventListener("pointerdown", e=>{
   k.classList.add("down"); setTimeout(()=>k.classList.remove("down"),180); play(+k.dataset.m,e.clientX,e.clientY);
 });
 keysEl.addEventListener("keydown", e=>{ const k=e.target.closest(".key"); if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const r=k.getBoundingClientRect();play(+k.dataset.m,r.left+r.width/2,r.top);} });
+function hintPop(list, lvl){
+  const i=Math.min(lvl,list.length-1);
+  $("hpN").textContent="INDICE "+(i+1)+"/"+list.length; $("hpT").hidden=true; $("hpX").textContent=list[i]; $("hPop").hidden=false; $("hpOk").focus();
+}
+$("hpOk").onclick=()=>{ $("hPop").hidden=true; };
+$("hPop").addEventListener("click",e=>{ if(e.target.id==="hPop") $("hPop").hidden=true; });
 $("hintBtn").onclick = ()=>{
   $("hintBtn").classList.remove("pulse");
-  const c=$("clue"); c.hidden=false; c.textContent = HINTS[Math.min(hintLvl,HINTS.length-1)];
+  hintPop(HINTS, hintLvl);
   hintLvl++; aura(-50);
   $("hintBtn").textContent = hintLvl>=HINTS.length ? "Plus d'indice" : "Un autre indice";
 };
@@ -1229,7 +1239,7 @@ $("choir").addEventListener("pointerdown", e=>{
 });
 $("choir").addEventListener("keydown", e=>{ const k=e.target.closest(".singer"); if(k&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); k.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); } });
 $("chintBtn").onclick = ()=>{
-  const c=$("cclue"); c.hidden=false; c.textContent=CHINTS[Math.min(chintLvl,CHINTS.length-1)]; chintLvl++; aura(-50);
+  hintPop(CHINTS, chintLvl); chintLvl++; aura(-50);
   $("chintBtn").textContent = chintLvl>=CHINTS.length ? "Plus d'indice" : "Un autre indice";
 };
 
@@ -1391,7 +1401,7 @@ function rEq(){
 }
 function rStop(){ clearTimeout(rDecay); if(rAudio && rGain && !rAudio.paused){ rGain.gain.setTargetAtTime(0,ac.currentTime,.35); setTimeout(()=>{ if(rAudio && $("s-rhythm").hidden) rAudio.pause(); },1800); } }
 function rReset(){ rStop(); partyOff(); rLvl=0; rTaps=[]; rLastP=0; rPeriod=0; rWon=false; rHintLvl=0; if(rGain) rApply(); else [...$("segs").children].forEach(s=>s.classList.remove("on")); $("club").classList.remove("lit","party"); rJ(" "); $("rClue").hidden=true; $("rHintBtn").textContent="Indice"; }
-$("rHintBtn").onclick=()=>{ const c=$("rClue"); c.hidden=false; c.textContent=RHINTS[Math.min(rHintLvl,RHINTS.length-1)]; rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice"; };
+$("rHintBtn").onclick=()=>{ hintPop(RHINTS, rHintLvl); rHintLvl++; aura(-50); $("rHintBtn").textContent = rHintLvl>=RHINTS.length ? "Plus d'indice" : "Un autre indice"; };
 ["P","C"].forEach(l=>$(l==="P"?"padP":"padC").addEventListener("pointerdown",e=>{ e.preventDefault(); rTap(l); }));
 addEventListener("keydown",e=>{ if($("s-rhythm").hidden || e.repeat) return; const k=e.key.toLowerCase(); if(k==="f"||k==="arrowleft") rTap("P"); else if(k==="j"||k==="arrowright") rTap("C"); });
 
