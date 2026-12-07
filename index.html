@@ -627,7 +627,7 @@ const GIFT_NAMES = ["","","","","","","",""];
 /* ====================== */
 
 const $ = id => document.getElementById(id);
-const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v8")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v8",JSON.stringify(v))}catch(e){}}};
+const store = {get(){try{return JSON.parse(localStorage.getItem("anniv-v9")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("anniv-v9",JSON.stringify(v))}catch(e){}}};
 let S = Object.assign({stage:0,found:0,aura:0}, store.get());
 const save = () => store.set(S);
 const pick = a => a[Math.floor(Math.random()*a.length)];
