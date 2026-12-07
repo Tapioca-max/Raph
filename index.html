@@ -963,7 +963,7 @@ async function finalPop(v){
   await new Promise(res=>{ const step=now=>{ const k=Math.min(1,(now-t0)/T), e=1-Math.pow(1-k,2), p=Math.round(e*100);
       bar.style.width=p+"%"; pct.textContent=p+" %"; if(k<1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
   await new Promise(r=>setTimeout(r,250));
-  box.querySelector(".ldr").remove(); wrap.hidden=false;
+  box.querySelector(".ldr").remove(); box.querySelector(".lbl").remove(); wrap.hidden=false;
   await anim(wrap,[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"none"}],{duration:300,easing:"ease-out"});
   v.dataset.go="1"; v.currentTime=0; v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); v.controls=true; });
   v.addEventListener("click",()=>{ if(v.paused) v.play().catch(()=>{}); });
@@ -1263,17 +1263,20 @@ function rTap(l){
   rTaps.push({l,t}); if(rTaps.length>6) rTaps.shift();
   clearTimeout(rDecay); rDecay=setTimeout(rFade,1800);
   if(l!=="C") return;
-  const n=rTaps.length; if(n<3) return;
+  if(rTaps.length<3) return;
   const [a,b,c]=rTaps.slice(-3);
   if(a.l==="P"&&b.l==="C"&&c.l==="C"){
     const d1=b.t-a.t, d2=c.t-b.t;
-    let ok = d1>.1 && d1<1.1 && d2>.05 && d2<.7 && d2<=d1*1.25;
-    if(ok && rLastP){ const per=a.t-rLastP; if(per>.45 && per<2.6){ if(rPeriod && (per/rPeriod<.6||per/rPeriod>1.6)) ok=false; rPeriod = rPeriod ? rPeriod*.6+per*.4 : per; } }
+    let ok = d1>.06 && d1<1.6 && d2>.03 && d2<1.2;          // tolérant : peu importe la vitesse exacte
+    if(ok && rLastP){ const per=a.t-rLastP;
+      if(per>3) rPeriod=0;                                    // longue pause : on repart sur un nouveau tempo
+      else if(rPeriod && (per/rPeriod<.5 || per/rPeriod>2)) ok=false;
+      if(ok && per<=3) rPeriod = rPeriod ? rPeriod*.5+per*.5 : per; }
     rLastP=a.t;
     if(ok){ rLvl=Math.min(TARGET,rLvl+1); rApply(); setTimeout(()=>ding(),120); rJ(pick(["oh… ça bouge","encore !","c'est ça","ça monte…","OUI","continue !"]));
       if(rLvl>=TARGET) rWin(); }
-    else { rLvl=Math.max(0,rLvl-2); rApply(); rJ("garde le même tempo…"); }
-  } else if(c.l==="C" && b.l==="C" && a.l==="C"){ rLvl=Math.max(0,rLvl-2); rApply(); rLastP=0; rPeriod=0; rJ(pick(["Pas ce rythme-là.","Cherche encore."])); }
+    else { rLvl=Math.max(0,rLvl-1); rPeriod=0; rApply(); rJ("garde le même tempo…"); }
+  } else if(a.l==="C"&&b.l==="C"&&c.l==="C"){ rLvl=Math.max(0,rLvl-1); rApply(); rLastP=0; rPeriod=0; rTaps=[]; rJ(pick(["Pas ce rythme-là.","Cherche encore."])); }
 }
 // un gros son en trop casse aussi la série
 const _rTap=rTap;
