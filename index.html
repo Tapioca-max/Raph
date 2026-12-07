@@ -250,10 +250,10 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
   <div class="card"><p class="lead">Fais chanter les choristes pour retrouver la mélodie : <b>6 notes</b> d'affilée. Une fausse note et tu recommences.</p></div>
   <div class="dots" id="cdots"></div>
   <div class="choir" id="choir"></div>
+  <p class="say" id="csay" aria-live="polite">Touche un choriste pour le faire chanter 🎤</p>
   <div class="row">
     <button class="btn" id="chintBtn">Indice</button>
   </div>
-  <p class="say" id="csay" aria-live="polite">Touche un choriste pour le faire chanter 🎤</p>
   <p class="clue" id="cclue" hidden></p>
   <div class="win-box" id="chordWin" hidden>
     <h2>LA CHORALE TE REMERCIE 🙏</h2>
@@ -527,6 +527,17 @@ button,.key,.singer,.gift,.pcard,.pad{touch-action:manipulation;-webkit-tap-high
 <button class="foot" id="resetAll">recommencer le jeu (lâche)</button>
 
 <style id="desktop">
+.stage .say{margin-top:28px}
+.stage > .row{margin-top:22px}
+.stage .clue{margin-top:24px}
+.stage .dots{margin:26px 0 22px}
+.wake{margin-top:24px}
+.rjudge{margin:18px auto 4px}
+.rpads{margin-top:18px}
+.pcard{align-self:stretch}
+.ptag{width:100%;min-height:4.6em;display:flex;align-items:center;justify-content:center}
+.pcards{row-gap:clamp(26px,5vw,40px)}
+
 #s-gifts .score{margin:26px 0 14px}
 #s-gifts .slot-cap{display:inline-block;margin-bottom:22px}
 #s-gifts #gsay{margin-top:6px}
