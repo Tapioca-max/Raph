@@ -1066,7 +1066,7 @@ async function finalPop(v){
 $("playAll").onclick = e=>openMedia(-1, e.currentTarget, finalV || prep(-1));
 function finale(live){
   S.stage=Math.max(S.stage,2); save(); $("againBox").hidden=false;
-  if(live){ confetti(); jingle(); setTimeout(()=>finalPop(finalV || prep(-1)), 1800); }
+  if(live){ jingle(); setTimeout(()=>finalPop(finalV || prep(-1)), 1800); }
 }
 function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
