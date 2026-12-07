@@ -1375,7 +1375,7 @@ function goPixel(n){
   P.querySelector("strong").textContent=INTRO[k].t;
   document.body.appendChild(P); whoosh();
   const cells=[...P.querySelectorAll("i")], order=cells.map((_,i)=>i).sort(()=>Math.random()-.5), L=P.querySelector(".pl");
-  const IN=450, HOLD=1000, OUT=450;
+  const IN=700, HOLD=1600, OUT=700;
   order.forEach((ci,j)=>setTimeout(()=>cells[ci].classList.add("on"), j/N*IN));
   setTimeout(()=>{ L.classList.add("on"); try{ ding(true); }catch(e){} }, IN+40);
   setTimeout(()=>{ show(n); L.classList.remove("on");
